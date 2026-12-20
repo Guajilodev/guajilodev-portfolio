@@ -35,6 +35,7 @@
       "next": "Siguiente artículo",
       "minRead": "min de lectura",
       "backToBlog": "Volver al blog",
+      "blogCta": "Ir al blog",
       "by": "José Tovar"
     },
     "en": {
@@ -48,6 +49,7 @@
       "next": "Next article",
       "minRead": "min read",
       "backToBlog": "Back to blog",
+      "blogCta": "Go to the blog",
       "by": "José Tovar"
     }
   },

@@ -74,6 +74,21 @@ if (site.requirePair) {
   }
 }
 
+// S1: content is data, never presentation.
+for (const entry of entries) {
+  const text = readFileSync(join(root, 'content', entry.kind, entry.lang, `${entry.slug}.md`), 'utf8');
+  const body = text.split(/^---\r?\n/m).pop() ?? '';
+  if (/<[a-zA-Z/][^>]*>|class=/.test(body)) {
+    errors.push(`${entry.file}: content must not contain HTML or design classes`);
+  }
+}
+
+// S8: pnpm only, never npm.
+for (const path of ['package.json', 'README.md', '.github/workflows/deploy.yml']) {
+  const text = readFileSync(join(root, path), 'utf8');
+  if (/\bnpm (ci|install|run)\b/.test(text)) errors.push(`${path}: npm command found; pnpm only`);
+}
+
 if (errors.length) {
   console.error(`content check failed (${errors.length}):\n- ${errors.join('\n- ')}`);
   process.exit(1);

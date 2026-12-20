@@ -6,7 +6,7 @@ Astro + Markdown collections, an interchangeable theme, generated derivatives, a
 
 S1. «Cambiar el diseño debe ser una nimiedad» — theme lives in `src/styles/tokens.css` + `src/layouts/` + `src/components/`; content carries no HTML and no design classes; swapping design touches zero content files.
 
-S2. «Agregar informacion debe ser algo super sencillo» — site data (nav, profile, contact, UI strings, domain) in `src/data/site.json`; cases and pages are Markdown with frontmatter; nav, cards and metadata derive from data.
+S2. «Agregar informacion debe ser algo super sencillo» — site data (domain, author, language config, nav, UI strings, legacy redirects) in `src/data/site.json`; cases and pages are Markdown with frontmatter; nav, cards and metadata derive from data. Full page bodies are migration work (T5).
 
 S3. «Enfoque para derivar a un blog» — blog is a collection, not a special section: home, `/blog/`, tags, related posts, prev/next, and feeds all read the same collection.
 
@@ -14,11 +14,11 @@ S4. «agregar entradas debe ser a lo mucho un md» — one Markdown file per lan
 
 S5. Decisions: generator = Astro; canonical domain = `guajilodev.com`; i18n = mandatory ES/EN pair (`translationKey`, `requirePair: true`); pipeline = GitHub Actions builds and validates, deploy to own server by SSH/rsync with GitHub Secrets; package manager = pnpm 11.22.0, never npm.
 
-S6. «Hay que agregar una pipeline, tengo mi propio servidor» / «se supone que deberia ser desde github» — `.github/workflows/deploy.yml` runs on push to main, `npm ci`, `npm run check`, `npm run build`, then rsync `dist/` using `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY` secrets. Build/check failure leaves the server untouched.
+S6. «Hay que agregar una pipeline, tengo mi propio servidor» / «se supone que deberia ser desde github» — `.github/workflows/deploy.yml` runs on push to main: `pnpm install --frozen-lockfile`, `pnpm audit`, `pnpm run check`, `pnpm run build`, `pnpm run check:links`, then rsync `dist/` using `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_HOST_KEY`, `DEPLOY_SSH_KEY` secrets. Build/check failure leaves the server untouched.
 
 S8. «el gestor de paquetes debe ser pnpm nunca npm con seguridad habilitada» — no `package-lock.json`, no `npm ci`/`npm run` in scripts, workflows or docs. Security explicitly enabled in `pnpm-workspace.yaml`: `minimumReleaseAge`, `blockExoticSubdeps`, `strictDepBuilds`, `trustPolicy: no-downgrade`, `verifyDepsBeforeRun`, explicit `allowBuilds`; CI uses `--frozen-lockfile` and `pnpm audit`.
 
-S7. Derivatives are generated, never hand-edited: `sitemap.xml`, `feed.xml`, `en/feed.xml`, `_redirects`, `_headers`, canonical/hreflang/OG/JSON-LD, TOC, reading time, related posts, index cards. `dist/` is not committed.
+S7. Content-derived artifacts are generated, never hand-edited: `sitemap.xml`, `feed.xml`, `en/feed.xml`, `robots.txt`, `_redirects`, canonical/hreflang/OG/JSON-LD, TOC, reading time, related posts, index cards. `public/_headers` is static platform config, not a content derivative. `dist/` is not committed.
 
 ## Tasks
 
@@ -45,6 +45,8 @@ L3. Human decisions (questionnaire): «Astro (recomendado)», «Hay que agregar 
 L6. Verification evidence: `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level high` exit 0 (3 moderate); `pnpm run check` exit 0 (22 markdown files, pairs required); `pnpm run build` exit 0 (27 pages); `pnpm run check:links` exit 0 (no broken internal links). End-to-end publish test: `pnpm new:post "Prueba de publicacion" "Publishing test"` created 2 drafts; check passed with drafts; publishing only ES produced RED (exit 1, "its pair ... is still a draft"); publishing EN produced GREEN; build generated both article pages, home card, blog index card, `feed.xml`, `en/feed.xml`, `sitemap.xml` and paired hreflang; test files removed and clean build/checks restored.
 
 Commit slice boundary on `feat/content-system`: 2081 authored changed lines in 4 commits since `origin/main` (lockfiles excluded), past the ~400-line review slice; delivery shape (single PR or chained PRs) is a human publishing decision. Commits: 55328fe skeleton/theme, 842aeed content/routes/derivatives, 269ebef pipeline/DX/docs, ce8a06e unused legacy CSS/JS trimmed from public/.
+
+L7. Independent verifier (gentle-ai-verify, Risk: item 5) returned S1-S8 PASS with three minor advisories: hardcoded blog CTA strings, hand-maintained `_headers`, and missing profile/contact fields in site.json. Native review chain (human chose «Dividir en slices encadenados», and «Todavía no» for T5): slice 269ebef approved+acknowledged (review-risk); slice 842aeed approved+acknowledged (review-reliability, 5 advisory findings); slice ce8a06e approved+acknowledged (review-risk); slice bfd6cbb START closed at low tier with no lenses; slices 55328fe and the accumulated branch were blocked by `lens_context_budget_exceeded` with no authority created (splitting 55328fe would require rewriting history and separate authorization). Fixes applied after the chain: empty-feed crash, sitemap URL escaping, blog CTA moved to site.json, S1/S8 invariants pinned in tools/check-content.mjs, and S2/S6/S7 wording aligned with the implementation.
 
 L5. Requirement change from the human: «el gestor de paquetes debe ser pnpm nunca npm con seguridad habilitada». Reopens T1 and T4: remove `package-lock.json` and npm-generated `node_modules`, regenerate the lockfile with pnpm, pin `packageManager`, move every script/workflow/doc to pnpm, and enable supply-chain security explicitly in `pnpm-workspace.yaml`.
 

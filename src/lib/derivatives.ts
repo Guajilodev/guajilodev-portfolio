@@ -19,7 +19,7 @@ export async function feedXml(lang: Lang): Promise<string> {
   const description = lang === 'es'
     ? 'Sistemas en producción, seguridad e IA aplicada. Escritos a mano, con ejemplos'
     : 'Production systems, security, and applied AI. Written by hand, with examples';
-  const lastBuild = (dateOf(items[0]) ?? new Date(0)).toUTCString();
+  const lastBuild = items.length > 0 ? (dateOf(items[0]) ?? new Date(0)).toUTCString() : new Date(0).toUTCString();
 
   const entries = items.map((entry) => {
     const url = `${site.domain}${pathOf('blog', entry)}`;
@@ -64,13 +64,14 @@ export async function sitemapXml(): Promise<string> {
 
   const urls = all.map(({ entry, kind }) => {
     const path = pathOf(kind, entry);
+    const loc = esc(`${site.domain}${path}`);
     const other = byKey.get(`${entry.data.lang === 'es' ? 'en' : 'es'}:${entry.data.translationKey}`);
     const alternates = other
-      ? `    <xhtml:link rel="alternate" hreflang="${other.entry.data.lang}" href="${site.domain}${pathOf(other.kind, other.entry)}"/>\n`
+      ? `    <xhtml:link rel="alternate" hreflang="${other.entry.data.lang}" href="${esc(`${site.domain}${pathOf(other.kind, other.entry)}`)}"/>\n`
       : '';
     return `  <url>
-    <loc>${site.domain}${path}</loc>
-    <xhtml:link rel="alternate" hreflang="${entry.data.lang}" href="${site.domain}${path}"/>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="${entry.data.lang}" href="${loc}"/>
 ${alternates}  </url>`;
   }).join('\n');
 

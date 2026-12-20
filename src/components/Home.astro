@@ -41,7 +41,7 @@ const casesPath = sitePath('cases', lang);
     <section class="section">
       <div class="cta-band">
         <h2>{ui.articles}</h2>
-        <a href={blogPath}>{lang === 'es' ? 'Ir al blog' : 'Go to the blog'} →</a>
+        <a href={blogPath}>{ui.blogCta} →</a>
       </div>
       <div class="grid">
         {posts.map((post) => <PostCard entry={post} lang={lang} />)}
