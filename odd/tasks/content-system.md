@@ -22,12 +22,12 @@ S7. Derivatives are generated, never hand-edited: `sitemap.xml`, `feed.xml`, `en
 
 ## Tasks
 
-T1 (S1,S2,S4,S5,S8; inline; commit 1) — Astro skeleton on pnpm: `package.json` (`packageManager`), `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts` schemas, `src/data/site.json`, `src/lib/content.ts` helpers. Prove `pnpm run build` and `pnpm run check`.
-T2 (S1,S2; inline; commit 1) — Theme: `src/styles/tokens.css`, `src/styles/base.css`, `src/layouts/*`, `src/components/*`; semantic CSS only, no per-page classes.
-T3 (S2,S3,S4,S7; inline; commit 2) — Routes ES/EN and derivative endpoints: pages, cases, blog list/article, feeds, sitemap, redirects, headers; head metadata generated once in Base layout.
-T4 (S4,S5,S6,S8; inline; commit 2) — DX and pipeline: `tools/new-post.mjs`, `tools/check-content.mjs`, `.github/workflows/deploy.yml` (pnpm/action-setup, `pnpm install --frozen-lockfile`, `pnpm audit`, `pnpm run check`, `pnpm run build`, SSH deploy), README with "change the design" and "add a post" recipes.
-T5 (S2,S4; pending; commit 3) — Migrate the 36 existing HTML pages into Markdown collections (blog, cases, pages), keeping ES/EN pairs; retire the legacy stack.
-T6 (S1-S7; pending; commit 3) — End-to-end verification: add one `.md`, observe it appear in index, feeds and sitemap; build, check links and pairs, read the diff.
+T1 (S1,S2,S4,S5,S8; inline; DONE; commit 55328fe) — Astro skeleton on pnpm: `package.json` (`packageManager`), `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts` schemas, `src/data/site.json`, `src/lib/content.ts` helpers.
+T2 (S1,S2; inline; DONE; commit 55328fe) — Theme: `src/styles/tokens.css`, `src/styles/theme.css`, `src/layouts/*`, `src/components/*`; semantic CSS only, no per-page classes. Verified by 27-page build.
+T3 (S2,S3,S4,S7; inline; DONE; commit 842aeed) — Routes ES/EN and derivative endpoints: pages, cases, blog list/article, feeds, sitemap, robots, redirects, headers; head metadata generated once in Base layout.
+T4 (S4,S5,S6,S8; inline; DONE; commit 269ebef) — DX and pipeline: `tools/new-post.mjs`, `tools/check-content.mjs`, `tools/check-links.mjs`, `.github/workflows/deploy.yml` (pnpm/action-setup, frozen lockfile, audit, check, build, SSH deploy), README recipes, scoped `make-og.py`.
+T5 (S2,S4; PENDING — waits for human authorization to delete the legacy HTML stack) — Migrate the full bodies of the 36 existing HTML pages into Markdown collections and retire the legacy stack. Seed content with real titles/descriptions is in place; deleting legacy files is destructive and needs an explicit decision.
+T6 (S1-S8; DONE; evidence in L6) — End-to-end verification: added one `.md` pair, observed index, feeds and sitemap; RED/GREEN for the pair rule; build, link and pair checks, read the diff.
 
 ## Log
 
@@ -41,6 +41,10 @@ veamos lo que tenemos y diseñemos un sistema de desarrollo capaz de conseguir e
 L2. Exploration evidence: two live HTML generations (9 flat `.html` with `styles.css`/`script.js` COPY dictionary; 27 directory pages with `assets/css/*` and `assets/js/main.js`); header/footer/head copied into 36 pages; `_redirects:2-14` 301s directory URLs back to flat files and `/en/*` to home; domain split `.com` vs `.pages.dev`; `sitemap.xml` only has legacy URLs; Cloudflare Pages deploy with no build command; no package manifest, no CI.
 
 L3. Human decisions (questionnaire): «Astro (recomendado)», «Hay que agregar una pipeline, tengo mi propio servidor», «guajilodev.com», «Par ES/EN obligatorio». Follow-up: «explica esto, no entendi, se supone que deberia ser desde github» and «Conviene mas en el server o en el mismo github?+». Architect recommendation accepted: build on GitHub Actions runner, server only receives `dist/` over SSH.
+
+L6. Verification evidence: `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level high` exit 0 (3 moderate); `pnpm run check` exit 0 (22 markdown files, pairs required); `pnpm run build` exit 0 (27 pages); `pnpm run check:links` exit 0 (no broken internal links). End-to-end publish test: `pnpm new:post "Prueba de publicacion" "Publishing test"` created 2 drafts; check passed with drafts; publishing only ES produced RED (exit 1, "its pair ... is still a draft"); publishing EN produced GREEN; build generated both article pages, home card, blog index card, `feed.xml`, `en/feed.xml`, `sitemap.xml` and paired hreflang; test files removed and clean build/checks restored.
+
+Commit slice boundary on `feat/content-system`: 2081 authored changed lines in 4 commits since `origin/main` (lockfiles excluded), past the ~400-line review slice; delivery shape (single PR or chained PRs) is a human publishing decision. Commits: 55328fe skeleton/theme, 842aeed content/routes/derivatives, 269ebef pipeline/DX/docs, ce8a06e unused legacy CSS/JS trimmed from public/.
 
 L5. Requirement change from the human: «el gestor de paquetes debe ser pnpm nunca npm con seguridad habilitada». Reopens T1 and T4: remove `package-lock.json` and npm-generated `node_modules`, regenerate the lockfile with pnpm, pin `packageManager`, move every script/workflow/doc to pnpm, and enable supply-chain security explicitly in `pnpm-workspace.yaml`.
 
