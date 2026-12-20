@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Regenera las tarjetas sociales (1200x630) desde el og:title de cada página.
+"""Regenera las tarjetas sociales (1200x630) desde el og:title de cada página generada.
 
-Uso, desde la raíz del repo:
+Uso, desde la raíz del repo y después de `pnpm run build`:
     python3 tools/make-og.py
 
 Necesita fonttools, brotli y Pillow. Convierte las fuentes woff2 del sitio a
 TTF en un directorio temporal para poder dibujar con la misma tipografía.
-No toca ningún otro archivo.
+Solo lee dist/ y solo escribe tarjetas bajo assets/img/og/ en public/ y dist/.
 """
 import glob
 import os
@@ -49,17 +49,20 @@ def main():
     tmp = tempfile.mkdtemp()
     display = os.path.join(tmp, "montserrat.ttf")
     body = os.path.join(tmp, "lato.ttf")
-    to_ttf("assets/fonts/montserrat-latin-wght.woff2", display, 600)
-    to_ttf("assets/fonts/lato-latin-400.woff2", body)
+    to_ttf("public/assets/fonts/montserrat-latin-wght.woff2", display, 600)
+    to_ttf("public/assets/fonts/lato-latin-400.woff2", body)
 
     count = 0
-    for page in glob.glob("**/*.html", recursive=True):
+    for page in glob.glob("dist/**/*.html", recursive=True):
         with open(page, encoding="utf-8") as handle:
             html = handle.read()
         image = re.search(r'<meta property="og:image" content="([^"]+)"', html)
         if not image:
             continue
-        path = os.path.join("assets", image.group(1).split("/assets/")[-1])
+        relative = image.group(1).split("/assets/")[-1]
+        if not relative.startswith("img/og/"):
+            continue
+        path = os.path.join("public/assets", relative)
         if not os.path.exists(path):
             print("sin archivo:", path)
             continue
@@ -88,6 +91,7 @@ def main():
         draw.rectangle([MARGIN, H - 84, MARGIN + 10, H - 74], fill=ACCENT)
         draw.text((MARGIN + 26, H - 90), "guajilodev", font=ImageFont.truetype(body, 26), fill=MUTED)
         card.save(path, optimize=True)
+        card.save(os.path.join("dist/assets", relative), optimize=True)
         count += 1
     print(f"{count} tarjetas regeneradas")
 
