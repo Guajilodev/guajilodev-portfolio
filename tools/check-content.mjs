@@ -77,8 +77,10 @@ if (site.requirePair) {
 // S1: content is data, never presentation.
 for (const entry of entries) {
   const text = readFileSync(join(root, 'content', entry.kind, entry.lang, `${entry.slug}.md`), 'utf8');
-  const body = text.split(/^---\r?\n/m).pop() ?? '';
-  if (/<[a-zA-Z/][^>]*>|class=/.test(body)) {
+  const block = /^---\r?\n[\s\S]*?\r?\n---\r?\n/.exec(text);
+  const body = (block ? text.slice(block[0].length) : text)
+    .replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').replace(/<https?:\/\/[^>]+>/g, '');
+  if (/<\/?(?:a|div|span|p|h[1-6]|img|ul|ol|li|table|pre|code|figure|section|article|nav|header|footer|aside|blockquote|script|style|link|meta|iframe|br|hr|button)\b[^>]*>|class\s*=/.test(body)) {
     errors.push(`${entry.file}: content must not contain HTML or design classes`);
   }
 }
