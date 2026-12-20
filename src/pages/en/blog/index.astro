@@ -1,0 +1,22 @@
+---
+import site from '../../../data/site.json';
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { published, byDateDesc, sitePath } from '../../../lib/content';
+
+const lang = 'en';
+const posts = byDateDesc(await published('blog', lang));
+const ui = site.ui[lang];
+---
+<Base lang={lang} title="Software development and applied AI · José Tovar's blog"
+      description="Articles on software development and applied AI: production systems, security, and reviewing the code models generate. Written by hand"
+      path={sitePath('blog', lang)} pairPath={sitePath('blog', 'es')}
+      image="/assets/img/og/og-en-blog-1200x630.png">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">{ui.articles}</h1>
+      <p class="page-head__lede">Production systems, security, and applied AI. Written by hand, with examples.</p>
+    </header>
+    <div class="grid">{posts.map((post) => <PostCard entry={post} lang={lang} />)}</div>
+  </div>
+</Base>

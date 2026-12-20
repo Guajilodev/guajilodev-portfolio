@@ -1,0 +1,22 @@
+---
+import site from '../../data/site.json';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { published, byDateDesc, sitePath } from '../../lib/content';
+
+const lang = 'es';
+const posts = byDateDesc(await published('blog', lang));
+const ui = site.ui[lang];
+---
+<Base lang={lang} title="Desarrollo de software e IA aplicada · Blog de José Tovar"
+      description="Artículos de desarrollo de software e IA aplicada: sistemas en producción, seguridad y revisión del código que generan los modelos. Escritos a mano"
+      path={sitePath('blog', lang)} pairPath={sitePath('blog', 'en')}
+      image="/assets/img/og/og-blog-1200x630.png">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">{ui.articles}</h1>
+      <p class="page-head__lede">Sistemas en producción, seguridad e IA aplicada. Escritos a mano, con ejemplos.</p>
+    </header>
+    <div class="grid">{posts.map((post) => <PostCard entry={post} lang={lang} />)}</div>
+  </div>
+</Base>

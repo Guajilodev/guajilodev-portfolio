@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import site from '../../../data/site.json';
+import Base from '../../../layouts/Base.astro';
+import { casePaths, type CaseProps } from '../../../lib/routes';
+import { pathOf, sitePath } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return casePaths('en');
+}
+const { entry, pair } = Astro.props as CaseProps;
+const { Content } = await render(entry);
+const path = pathOf('cases', entry);
+---
+<Base lang="en" title={`${entry.data.title} · José Tovar`} description={entry.data.description}
+      path={path} pairPath={pair ? pathOf('cases', pair) : sitePath('cases', 'es')}>
+  <article class="container">
+    <header class="article__head">
+      <p class="card__meta"><a href={sitePath('cases', 'en')}>{site.ui.en.caseStudies}</a></p>
+      <h1>{entry.data.title}</h1>
+      <p class="article__meta"><span>{entry.data.year}</span></p>
+    </header>
+    {entry.data.cover && <img class="card__cover" src={entry.data.cover} alt="" width="1024" height="1024" loading="lazy" decoding="async">}
+    <div class="prose"><Content /></div>
+    <section class="section">
+      <div class="cta-band">
+        <h2>{site.ui.en.articles}</h2>
+        <a href={sitePath('blog', 'en')}>Go to the blog →</a>
+      </div>
+    </section>
+  </article>
+</Base>

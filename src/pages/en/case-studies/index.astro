@@ -1,0 +1,28 @@
+---
+import site from '../../../data/site.json';
+import Base from '../../../layouts/Base.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import { published, sitePath } from '../../../lib/content';
+
+const lang = 'en';
+const cases = await published('cases', lang);
+const ui = site.ui[lang];
+---
+<Base lang={lang} title="Production system case studies · José Tovar"
+      description="Java, .NET, and PHP systems still in production: what was broken, what I changed, and how it ended up after each job. With the exact stack of every project"
+      path={sitePath('cases', lang)} pairPath={sitePath('cases', 'es')}
+      image="/assets/img/og/og-en-case-studies-1200x630.png">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">{ui.caseStudies}</h1>
+      <p class="page-head__lede">What the system looked like, what I did, and the exact stack of every project.</p>
+    </header>
+    <div class="grid">{cases.map((item) => <CaseCard entry={item} lang={lang} />)}</div>
+    <section class="section">
+      <div class="cta-band">
+        <h2>{ui.articles}</h2>
+        <a href={sitePath('blog', lang)}>Go to the blog →</a>
+      </div>
+    </section>
+  </div>
+</Base>

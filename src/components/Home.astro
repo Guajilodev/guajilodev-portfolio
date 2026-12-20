@@ -1,0 +1,52 @@
+---
+import site from '../data/site.json';
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import CaseCard from './CaseCard.astro';
+import { pathOf, sitePath, type Lang, type BlogEntry, type CaseEntry, type PageEntry } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  entry: PageEntry;
+  Content: any;
+  posts: BlogEntry[];
+  cases: CaseEntry[];
+  pairPath: string;
+}
+const { lang, entry, Content, posts, cases, pairPath } = Astro.props;
+const ui = site.ui[lang];
+const homePath = lang === 'es' ? '/' : '/en/';
+const blogPath = sitePath('blog', lang);
+const casesPath = sitePath('cases', lang);
+---
+<Base lang={lang} title={entry.data.title} description={entry.data.description}
+      path={homePath} pairPath={pairPath}
+      image={lang === 'es' ? '/assets/img/og/og-inicio-1200x630.png' : '/assets/img/og/og-en-home-1200x630.png'}>
+  <div class="container">
+    <section class="section section--tight">
+      <h1>{entry.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </section>
+
+    {cases.length > 0 && (
+      <section class="section">
+        <h2>{ui.caseStudies}</h2>
+        <div class="grid">
+          {cases.map((item) => <CaseCard entry={item} lang={lang} />)}
+        </div>
+        <p><a href={casesPath}>{ui.caseStudies} →</a></p>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="cta-band">
+        <h2>{ui.articles}</h2>
+        <a href={blogPath}>{lang === 'es' ? 'Ir al blog' : 'Go to the blog'} →</a>
+      </div>
+      <div class="grid">
+        {posts.map((post) => <PostCard entry={post} lang={lang} />)}
+      </div>
+      {posts.length > 0 && <p><a href={pathOf('blog', posts[0])}>{ui.read} →</a></p>}
+    </section>
+  </div>
+</Base>

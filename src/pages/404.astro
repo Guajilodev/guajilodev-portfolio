@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base lang="es" title="Página no encontrada · José Tovar"
+      description="La página que buscas no existe. Volvé al inicio o mirá los artículos del blog"
+      path="/404" pairPath="/en/" image="/assets/img/og/og-404-1200x630.png">
+  <div class="container">
+    <header class="page-head"><h1 class="page-head__title">404</h1></header>
+    <div class="prose">
+      <p>La página que buscas no existe.</p>
+      <p><a href="/">Inicio</a> · <a href="/blog/">{site.ui.es.articles}</a></p>
+    </div>
+  </div>
+</Base>

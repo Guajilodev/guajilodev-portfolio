@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { articlePaths, type ArticleProps } from '../../lib/routes';
+import { pathOf } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return articlePaths('es');
+}
+const { entry, pair, relatedPosts, next } = Astro.props as ArticleProps;
+const { Content, headings } = await render(entry);
+---
+<Article entry={entry} headings={headings} relatedPosts={relatedPosts} next={next}
+         pairPath={pair ? pathOf('blog', pair) : undefined}>
+  <Content />
+</Article>

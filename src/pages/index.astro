@@ -1,0 +1,12 @@
+---
+import { render } from 'astro:content';
+import Home from '../components/Home.astro';
+import { homePage } from '../lib/routes';
+import { published, byDateDesc } from '../lib/content';
+
+const entry = await homePage('es');
+const { Content } = await render(entry);
+const posts = byDateDesc(await published('blog', 'es')).slice(0, 3);
+const cases = (await published('cases', 'es')).slice(0, 3);
+---
+<Home lang="es" entry={entry} Content={Content} posts={posts} cases={cases} pairPath="/en/" />
