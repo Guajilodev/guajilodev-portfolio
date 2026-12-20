@@ -1,0 +1,97 @@
+---
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../lib/content';
+import '../styles/tokens.css';
+import '../styles/theme.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  pairPath?: string;
+  type?: 'website' | 'article';
+  headline?: string;
+  date?: Date;
+  image?: string;
+  jsonLd?: object;
+}
+const { lang, title, description, path, pairPath, type = 'website', headline, date, image, jsonLd } = Astro.props;
+
+const canonical = `${site.domain}${path}`;
+const esPath = lang === 'es' ? path : (pairPath ?? '/');
+const enPath = lang === 'en' ? path : (pairPath ?? '/en/');
+const ogImage = image ?? (lang === 'es'
+  ? '/assets/img/og/og-blog-1200x630.png'
+  : '/assets/img/og/og-en-blog-1200x630.png');
+const csp = "default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'none'; font-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const locale = site.languages[lang].locale;
+const alternateLocale = site.languages[lang === 'es' ? 'en' : 'es'].locale;
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.siteName, item: `${site.domain}${lang === 'es' ? '/' : '/en/'}` },
+    { '@type': 'ListItem', position: 2, name: headline ?? title, item: canonical },
+  ],
+};
+const structured = jsonLd ?? (type === 'article'
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: headline ?? title,
+      description,
+      inLanguage: lang,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      author: { '@type': 'Person', name: site.author, url: `${site.domain}/#persona` },
+      datePublished: date?.toISOString(),
+      image: `${site.domain}${ogImage}`,
+    }
+  : breadcrumbs);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content={csp}>
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#01082D">
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="es" href={`${site.domain}${esPath}`}>
+  <link rel="alternate" hreflang="en" href={`${site.domain}${enPath}`}>
+  <link rel="alternate" hreflang="x-default" href={`${site.domain}${esPath}`}>
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content={site.siteName}>
+  <meta property="og:locale" content={locale}>
+  <meta property="og:locale:alternate" content={alternateLocale}>
+  <meta property="og:title" content={headline ?? title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={`${site.domain}${ogImage}`}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={headline ?? title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={`${site.domain}${ogImage}`}>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/montserrat-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title={`${site.siteName}, artículos`} href={`${site.domain}${lang === 'es' ? '/feed.xml' : '/en/feed.xml'}`}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
+</head>
+<body>
+  <a class="skip" href="#contenido">{site.ui[lang].skip}</a>
+  <Header lang={lang} currentPath={path} langPaths={{ es: esPath, en: enPath }} />
+  <main id="contenido"><slot /></main>
+  <Footer lang={lang} />
+</body>
+</html>

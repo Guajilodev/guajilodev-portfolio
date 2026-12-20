@@ -1,0 +1,59 @@
+---
+import site from '../data/site.json';
+import Base from './Base.astro';
+import { pathOf, sitePath, readingTime, type BlogEntry } from '../lib/content';
+
+interface Props {
+  entry: BlogEntry;
+  headings: { depth: number; slug: string; text: string }[];
+  relatedPosts?: BlogEntry[];
+  next?: BlogEntry;
+  pairPath?: string;
+}
+const { entry, headings, relatedPosts = [], next, pairPath } = Astro.props;
+const lang = entry.data.lang;
+const ui = site.ui[lang];
+const path = pathOf('blog', entry);
+const iso = entry.data.date.toISOString().slice(0, 10);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base lang={lang} title={`${entry.data.title} · ${site.author}`} headline={entry.data.title}
+      description={entry.data.description} path={path} pairPath={pairPath}
+      type="article" date={entry.data.date}>
+  <article class="container">
+    <header class="article__head">
+      <p class="card__meta"><a href={sitePath('blog', lang)}>{ui.backToBlog}</a></p>
+      <h1>{entry.data.title}</h1>
+      <p class="article__meta">
+        <time datetime={iso}>{iso}</time>
+        <span>{readingTime(entry.body)} {ui.minRead}</span>
+        <span>{ui.by}</span>
+      </p>
+    </header>
+
+    <div class="article__layout">
+      <div class="prose"><slot /></div>
+      {toc.length > 0 && (
+        <nav class="article__toc" aria-labelledby="toc">
+          <p id="toc">{ui.inThisArticle}</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+    </div>
+
+    {relatedPosts.length > 0 && (
+      <nav class="post-nav" aria-label={ui.related}>
+        <h2>{ui.related}</h2>
+        <ul class="post-nav__list">
+          {relatedPosts.map((post) => <li><a href={pathOf('blog', post)}>{post.data.title}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    {next && (
+      <footer class="post-nav">
+        <p>{ui.next}</p>
+        <a href={pathOf('blog', next)}>{next.data.title}</a>
+      </footer>
+    )}
+  </article>
+</Base>

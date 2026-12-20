@@ -1,0 +1,12 @@
+---
+import site from '../data/site.json';
+
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>{site.siteName} · {site.author}</p>
+    <p><a href={lang === 'es' ? '/feed.xml' : '/en/feed.xml'}>RSS</a></p>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+---
+import site from '../data/site.json';
+import { pathOf, type CaseEntry, type Lang } from '../lib/content';
+
+interface Props { entry: CaseEntry; lang: Lang }
+const { entry, lang } = Astro.props;
+---
+<article class="card">
+  <p class="card__meta">{entry.data.year}</p>
+  <h2 class="card__title"><a href={pathOf('cases', entry)}>{entry.data.title}</a></h2>
+  <p class="card__summary">{entry.data.description}</p>
+  {entry.data.tech.length > 0 && (
+    <ul class="card__tags" role="list">{entry.data.tech.map((tech) => <li>{tech}</li>)}</ul>
+  )}
+  <p class="card__cta">{site.ui[lang].read} →</p>
+</article>

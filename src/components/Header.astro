@@ -1,0 +1,42 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  lang: 'es' | 'en';
+  currentPath: string;
+  langPaths: { es: string; en: string };
+}
+const { lang, currentPath, langPaths } = Astro.props;
+const nav = site.nav[lang];
+const ui = site.ui[lang];
+---
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href={lang === 'es' ? '/' : '/en/'}>{site.siteName}</a>
+    <details class="menu">
+      <summary class="menu__btn">{ui.menu}</summary>
+      <div class="menu__panel" id="menu-principal">
+        <nav aria-label="Principal">
+          <ul class="nav__list" role="list">
+            {nav.map((item) => (
+              <li>
+                <a class="nav__link" href={item.href} aria-current={currentPath.startsWith(item.href) ? 'true' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Idioma">
+          <ul class="lang__list" role="list">
+            {(['es', 'en'] as const).map((code) => (
+              <li>
+                <a class="lang__link" href={langPaths[code]} hreflang={code} lang={code}
+                   aria-label={site.languages[code].label}
+                   aria-current={lang === code ? 'true' : undefined}>{site.languages[code].short}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>

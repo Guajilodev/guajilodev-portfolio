@@ -1,0 +1,64 @@
+{
+  "domain": "https://guajilodev.com",
+  "siteName": "guajilodev",
+  "author": "José Tovar",
+  "requirePair": true,
+  "languages": {
+    "es": { "label": "Español", "short": "ES", "locale": "es_CO" },
+    "en": { "label": "English", "short": "EN", "locale": "en_US" }
+  },
+  "nav": {
+    "es": [
+      { "label": "Casos", "href": "/casos/" },
+      { "label": "IA", "href": "/ia/" },
+      { "label": "Blog", "href": "/blog/" },
+      { "label": "Sobre mí", "href": "/sobre-mi/" },
+      { "label": "Contacto", "href": "/contacto/" }
+    ],
+    "en": [
+      { "label": "Case studies", "href": "/en/case-studies/" },
+      { "label": "AI", "href": "/en/ai/" },
+      { "label": "Blog", "href": "/en/blog/" },
+      { "label": "About", "href": "/en/about/" },
+      { "label": "Contact", "href": "/en/contact/" }
+    ]
+  },
+  "ui": {
+    "es": {
+      "menu": "Menú",
+      "skip": "Saltar al contenido",
+      "read": "Leer",
+      "articles": "Artículos",
+      "caseStudies": "Casos",
+      "inThisArticle": "En este artículo",
+      "related": "Relacionado",
+      "next": "Siguiente artículo",
+      "minRead": "min de lectura",
+      "backToBlog": "Volver al blog",
+      "by": "José Tovar"
+    },
+    "en": {
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "read": "Read",
+      "articles": "Articles",
+      "caseStudies": "Case studies",
+      "inThisArticle": "In this article",
+      "related": "Related",
+      "next": "Next article",
+      "minRead": "min read",
+      "backToBlog": "Back to blog",
+      "by": "José Tovar"
+    }
+  },
+  "legacyRedirects": [
+    { "from": "/casos.html", "to": "/casos/", "code": 301 },
+    { "from": "/ia.html", "to": "/ia/", "code": 301 },
+    { "from": "/blog.html", "to": "/blog/", "code": 301 },
+    { "from": "/sobre-mi.html", "to": "/sobre-mi/", "code": 301 },
+    { "from": "/contacto.html", "to": "/contacto/", "code": 301 },
+    { "from": "/blog-auditar-ia.html", "to": "/blog/auditar-codigo-generado-ia/", "code": 301 },
+    { "from": "/blog-cuando-no-ia.html", "to": "/blog/cuando-no-usar-ia/", "code": 301 },
+    { "from": "/blog-owasp.html", "to": "/blog/owasp-top-10-sitio-estatico/", "code": 301 }
+  ]
+}

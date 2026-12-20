@@ -6,5 +6,10 @@ Thumbs.db
 # Logs
 *.log
 
-# Dependencias
+# Dependencias (solo pnpm)
 node_modules/
+package-lock.json
+
+# Salida generada
+dist/
+.astro/
