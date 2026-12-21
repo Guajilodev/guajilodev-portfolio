@@ -22,6 +22,7 @@ Node `>=22.23.4` y pnpm `11.22.0` (lo fija `packageManager`, Corepack lo respeta
 pnpm install --frozen-lockfile
 pnpm dev                       # servidor local
 pnpm run check                 # solo el par ES/EN; el frontmatter lo valida Astro al construir
+node tools/check-content.test.mjs  # regresión del validador de pares, en estado aislado
 pnpm run build                 # genera dist/
 pnpm run check:links           # links internos del sitio generado
 pnpm run audit                 # pnpm audit --audit-level high

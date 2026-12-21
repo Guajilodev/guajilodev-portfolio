@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Enforces the one invariant Astro cannot: a published entry needs a published ES/EN pair.
-// Frontmatter schemas, slugs and dates are Astro's job (src/content.config.ts).
+// Frontmatter schemas are Astro's job (src/content.config.ts).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
@@ -14,8 +14,9 @@ for (const kind of ['blog', 'cases', 'pages']) {
     if (!existsSync(dir)) continue;
     for (const file of readdirSync(dir).filter((f) => extname(f) === '.md')) {
       const text = readFileSync(join(dir, file), 'utf8');
+      const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
       const field = (name) => new RegExp(`^${name}:\\s*(.+)$`, 'm')
-        .exec(text)?.[1].trim().replace(/^["']|["']$/g, '');
+        .exec(block)?.[1].trim().replace(/^["']|["']$/g, '');
       entries.push({
         kind,
         lang,
