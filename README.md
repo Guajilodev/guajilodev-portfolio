@@ -21,7 +21,7 @@ Node `>=22.23.4` y pnpm `11.22.0` (lo fija `packageManager`, Corepack lo respeta
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev                       # servidor local
-pnpm run check                 # frontmatter, slugs y pares ES/EN
+pnpm run check                 # solo el par ES/EN; el frontmatter lo valida Astro al construir
 pnpm run build                 # genera dist/
 pnpm run check:links           # links internos del sitio generado
 pnpm run audit                 # pnpm audit --audit-level high
@@ -39,8 +39,9 @@ No se toca ningún archivo de `content/` ni `src/data/`. El CSS apunta a element
 - Nav, idioma, dominio, autor, textos de UI y redirects legacy: `src/data/site.json`.
 - Página: `content/pages/<idioma>/<slug>.md` y su par en el otro idioma con el mismo `translationKey`.
 - Caso: `content/cases/<idioma>/<slug>.md` (`year`, `tech`, `cover`).
+- CV: `content/pages/es/cv.md` y su par `content/pages/en/cv.md`. Actualizar el CV es editar esos dos Markdown: el build regenera `/cv/`, `/en/cv/`, canonical, hreflang, OG y sitemap. `CV.md` y `CV-propuesta.md` son documentos de trabajo externos al sitio y no se tocan.
 
-El nombre del archivo es el slug. Nav, tarjetas, índices, sitemap y metadatos se derivan solos.
+El nombre del archivo es el slug. Nav, tarjetas, índices, sitemap y metadatos se derivan solos. El PDF en `public/assets/cv/` **no** se genera desde el Markdown ni está enlazado desde el sitio: regenerarlo sigue pendiente; la página de contacto apunta a `/cv/`.
 
 ## Agregar una entrada al blog
 
@@ -70,4 +71,6 @@ Los 301 de las URLs viejas a las nuevas se generan en `dist/_redirects` desde `l
 
 ## Estado de la migración
 
-El sistema nuevo está en `src/`, `content/` y `public/`. Los HTML planos de la generación anterior siguen en el repo para no romper el despliegue actual; su retiro y la migración completa de los cuerpos están pendientes (tareas T5 y T6 en `odd/tasks/content-system.md`). `odd/` no se despliega.
+**Fase actual: ajuste local.** El sistema nuevo está en `src/`, `content/` y `public/`; el CV ya es una página de contenido (`/cv/` y `/en/cv/`) y los cuerpos reales de los 24 Markdown del sitio se migraron desde los HTML viejos (T5, mitad no destructiva, en `odd/tasks/content-system.md`). Los HTML planos de la generación anterior siguen en el repo: su retiro es destructivo y espera una decisión explícita, no se hizo. Varios artículos legacy eran placeholders «En preparación»; se conservó el texto real que había y no se inventó contenido.
+
+El workflow de deploy existe pero **el servidor todavía no está conectado**: no hay secretos configurados ni `rsync` ejecutado. Ese frente queda para después de cerrar la migración en local. `odd/` no se despliega.

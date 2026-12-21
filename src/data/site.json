@@ -13,6 +13,7 @@
       { "label": "IA", "href": "/ia/" },
       { "label": "Blog", "href": "/blog/" },
       { "label": "Sobre mí", "href": "/sobre-mi/" },
+      { "label": "CV", "href": "/cv/" },
       { "label": "Contacto", "href": "/contacto/" }
     ],
     "en": [
@@ -20,6 +21,7 @@
       { "label": "AI", "href": "/en/ai/" },
       { "label": "Blog", "href": "/en/blog/" },
       { "label": "About", "href": "/en/about/" },
+      { "label": "Résumé", "href": "/en/cv/" },
       { "label": "Contact", "href": "/en/contact/" }
     ]
   },
