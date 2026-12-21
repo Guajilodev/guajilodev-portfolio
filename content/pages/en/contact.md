@@ -6,4 +6,15 @@ translationKey: contact
 draft: false
 ---
 
-Got a project in mind?
+To understand the problem I need to know which system it is, what is failing and when you need it.
+
+- **LinkedIn:** [LinkedIn profile](https://www.linkedin.com/in/jose-luis-tovar-fernandez/)
+- **GitHub:** [GitHub profile](https://github.com/Guajilodev)
+- **Time zone:** UTC-5, Bogotá
+- **Languages:** Native Spanish, English B1
+
+## Got a project in mind?
+
+Tell me what broke. There’s a person on the other side, not a bot.
+
+[guajilodev@gmail.com](mailto:guajilodev@gmail.com)
