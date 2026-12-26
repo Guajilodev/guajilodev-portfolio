@@ -3,7 +3,7 @@
 (() => {
   /* ------------------------------------------------------------------------
      Multi-page Bilingual Dictionary (ES / EN)
-     Voice: José Tovar — direct, honest, technically grounded, dryly sarcastic,
+     Voice: José Tovar: direct, honest, technically grounded, dryly sarcastic,
      explaining clearly how engineering choices help businesses without hype.
      ------------------------------------------------------------------------ */
   const COPY = {
@@ -16,14 +16,14 @@
       menuLabel: 'Menú',
 
       /* Home */
-      heroTitle: 'Meto IA en sistemas que ya están en producción.<br>Y reviso lo que escribe.',
+      heroTitle: 'Integro IA en sistemas que ya están en producción.<br>Y reviso lo que escribe.',
       heroDescription:
-        'Desde 2011 arreglo y modernizo sistemas que sostienen operaciones reales. Ahora también integro modelos, agentes y servidores MCP, con una regla simple: nada de lo que escribe una IA sube a producción sin que un humano lo entienda y lo pruebe.',
+        'Desde 2011 arreglo y modernizo sistemas que empresas usan todos los días para facturar, vender y despachar. Ahora también integro modelos, agentes y servidores MCP, con una regla simple: nada de lo que escribe una IA sube a producción sin que un humano lo entienda y lo pruebe.',
       heroStack:
         'Trabajo con Java, Spring Boot, .NET, Node.js, Python, PostgreSQL y APIs REST para que las aplicaciones respondan sin caerse y los datos de la empresa se mantengan ordenados y disponibles.',
       casesTitle: 'Casos.',
       casesSubtitle:
-        'Sistemas reales donde había que arreglar, conectar o construir sin detener la operación del negocio.<br>Sin adornos ni promesas raras: el problema, lo que se hizo y con qué tecnología se resolvió.',
+        'Sistemas que ya estaban en uso y donde había que arreglar, conectar o construir sin frenar el negocio.<br>Sin adornos ni promesas raras: el problema, lo que se hizo y con qué tecnología se resolvió.',
       card0Meta: 'Chile, 2022–2023',
       card0Title: 'Canal B2B.',
       card1Meta: 'Argentina, 2022',
@@ -41,14 +41,14 @@
       casesPageTitle: 'Casos: qué había y cómo quedó.',
       casesPageLead:
         'Cada proyecto explica qué necesitaba el negocio, qué construí o corregí y qué herramientas se usaron. No muestro capturas privadas ni nombres de clientes porque la confidencialidad no es opcional.',
-      casesRailTitle: 'Trabajo real, no demos de fin de semana',
+      casesRailTitle: 'Sistemas que ya estaban en uso',
       casesRailCopy:
-        'Haz clic en cualquier caso para leer el detalle completo. Si un sistema ya factura y tiene usuarios encima, improvisar sale caro.',
+        'No son demos ni prototipos: cada uno es un sistema que ya facturaba y tenía gente trabajando encima. Haz clic en cualquiera para ver el detalle.',
       caseDetail1Title: 'Canal B2B de telecomunicaciones',
       caseDetail1Ctx:
-        'El área comercial dependía de aplicaciones antiguas para vender y facturar, y cada cambio corría el riesgo de frenar la operación diaria.',
+        'El área comercial vendía y facturaba desde aplicaciones Java 8 y JSP. Cualquier cambio podía tumbar la venta del día.',
       caseDetail1Work:
-        'Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para evitar cargas manuales y acompañé el desarrollo de aplicaciones nuevas.',
+        'Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para quitar cargas manuales y desarrollé aplicaciones nuevas sobre el mismo backend.',
       caseDetail2Title: 'Compras, licitaciones y subastas',
       caseDetail2Ctx:
         'Una plataforma transaccional donde varias áreas gestionaban compras, licitaciones y usuarios al mismo tiempo, necesitando que los datos coincidieran entre módulos.',
@@ -61,7 +61,7 @@
         'Desarrollé APIs REST en .NET conectadas a SQL Server con interfaz en Angular y despliegue en Azure, dejando el registro centralizado y fácil de auditar.',
       caseDetail4Title: 'Reconocimientos a empresas socialmente responsables',
       caseDetail4Ctx:
-        'No existía ninguna plataforma. Había que armar desde cero el registro de perfiles, las postulaciones y el proceso de votación sin que el sitio cediera en fechas límite.',
+        'Había que armar desde cero el registro de perfiles, las postulaciones y la votación, y el sitio tenía que aguantar el pico de fechas límite.',
       caseDetail4Work:
         'Construí el backend en Laravel, la interfaz en Vue y el modelo de datos en MySQL para sostener todo el flujo de postulación y votación de forma ordenada.',
       problemsTitle: 'Qué ataco.',
@@ -70,10 +70,10 @@
       prob1Title: 'Código antiguo que nadie quiere tocar',
       prob1Desc:
         'Aplicaciones en Java 8, JSP o .NET viejo donde un módulo entero depende de la memoria de una sola persona. Primero leo, documento qué hace y recién después cambio algo para que el negocio siga andando.',
-      prob2Title: 'IA metida a las apuradas',
+      prob2Title: 'Código de IA que nadie revisó',
       prob2Desc:
         'Código generado que nadie revisó, prompts con datos sensibles de clientes y agentes con permisos de administrador porque «así funcionaba rápido». Reviso qué entra, qué sale y qué queda registrado.',
-      prob3Title: 'Consultas que se congelan con el histórico',
+      prob3Title: 'Reportes que se congelan cuando la tabla crece',
       prob3Desc:
         'Reportes que tardan minutos porque la tabla creció y nadie puso índices ni separó consultas. Mido dónde se frena, corrijo la base de datos y el usuario vuelve a tener su información en segundos.',
       prob4Title: 'Deploys que dan terror los viernes',
@@ -87,17 +87,17 @@
         'Si cada desarrollador despliega distinto y nadie revisa el código del otro, el mantenimiento se vuelve caro. Pongo reglas simples de ramas y revisión que el equipo realmente pueda cumplir.',
 
       /* IA */
-      aiPageTitle: 'IA aplicada, sin magia ni fe ciega.',
+      aiPageTitle: 'IA en producción, con revisión de código.',
       aiPageLead:
         'Uso modelos, agentes y servidores MCP en sistemas reales cuando ahorran trabajo de verdad. Si la solución correcta es código normal o arreglar una tabla, te lo digo antes de que pagues tokens innecesarios.',
       ai1Title: 'Modelos dentro del trabajo diario',
       ai1Desc:
         'Conecto modelos por API a las herramientas que el equipo ya usa todos los días para clasificar texto libre, extraer datos de documentos o preparar borradores que luego una persona valida.',
       ai1Rule: 'Si la tarea pasa una vez al mes, no hace falta un modelo: un script simple cuesta menos y falla menos.',
-      ai2Title: 'Agentes con permisos claros',
+      ai2Title: 'Agentes con acceso acotado',
       ai2Desc:
         'Un agente solo recibe las herramientas mínimas para su trabajo, con registro de todo lo que ejecuta y confirmación humana antes de modificar datos reales o escribir hacia afuera.',
-      ai2Rule: 'Darle permisos libres a un agente no es innovación, es agendar un incidente.',
+      ai2Rule: 'Un agente con permisos libres toca cosas que nadie le pidió. Cada herramienta que usa tiene un alcance definido.',
       ai3Title: 'Servidores MCP',
       ai3Desc:
         'Conecto modelos con herramientas y datos internos mediante MCP, usando credenciales propias y accesos de solo lectura cuando la tarea no requiere modificar nada.',
@@ -163,7 +163,7 @@
       aboutSubtitle:
         'No prometo milagros ni te voy a decir que la inteligencia artificial arregla cualquier problema. Trabajo con lo que hay y te digo la verdad si algo no tiene sentido.',
       aboutP1:
-        'Empecé en 2011 en soporte técnico en Venezuela arreglando sistemas administrativos en producción. Ahí aprendí lo más importante de este oficio: cuando una aplicación se cae, hay gente real que no puede facturar ni cerrar su día.',
+        'Empecé en 2011 en soporte técnico en Venezuela, con sistemas administrativos que se caían a mitad de mes. Desde entonces no he cambiado de opinión: el problema de la informática no es que falte tecnología, es que nadie quiere tocar lo que ya funciona. Yo sí lo toco. No soy el mejor programador del mundo, pero dejo las cosas funcionando y explicadas para quien venga después.',
       aboutP2:
         'Trabajo en remoto con equipos y empresas en Venezuela, Chile, Argentina, Ecuador, México y España. Desde 2017 lidero equipos técnicos pequeños, y prefiero mil veces revisar un pull request a tiempo que dar discursos motivacionales.',
       aboutP3:
@@ -174,9 +174,9 @@
       aboutStat2: 'En remoto',
       aboutRemoteCopy:
         'Trabajo desde Bogotá con equipos y empresas en Venezuela, Chile, Argentina, Ecuador, México y España.',
-      aboutReviewHeadline: 'Trabajo con IA todos los días, no le creo a ciegas.',
+      aboutReviewHeadline: 'Uso IA todos los días, y por eso mismo la reviso.',
       aboutMetaNote:
-        'TSU en Informática por el Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Español nativo, inglés B1.',
+        'TSU en Informática por el Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Español nativo, inglés diario en documentación técnica y al programar.',
       timelineTitle: 'Trayectoria en producción',
       tl0Role: 'Desarrollador Full Stack y AI Engineer',
       tl0Year: '2023 – Actualidad',
@@ -186,11 +186,11 @@
         '<strong>Automatización con IA:</strong> integro modelos de lenguaje y herramientas personalizadas (skills y hooks) para revisar código automáticamente, prevenir errores y ahorrar horas en tareas repetitivas.',
       tl0Item3:
         '<strong>Despliegue seguro:</strong> administro servicios en AWS sobre Linux con Docker y CI/CD, protegiendo accesos con JWT y gestión aislada de secretos.',
-      tl1: 'Canal B2B de telecomunicaciones en Chile, manteniendo y mejorando sistemas críticos en Java 8 y JSP.',
-      tl2: 'Plataforma de compras, licitaciones y subastas en Argentina, con Spring Boot, React y PostgreSQL.',
+      tl1: 'Canal B2B de telecomunicaciones en Chile con Java 8 y JSP, y plataforma de compras, licitaciones y subastas en Argentina con Spring Boot, React y PostgreSQL.',
+      tl2: 'Canal B2B de telecomunicaciones en Chile con Java 8 y JSP, y plataforma de compras, licitaciones y subastas en Argentina con Spring Boot, React y PostgreSQL.',
       tl3: 'Plataforma de reconocimientos a empresas socialmente responsables en México, construida desde cero con Laravel, Vue y MySQL.',
       tl4: 'Sistema interno de control de horas extras con .NET, Angular, SQL Server y despliegue en Azure.',
-      tl5Year: '2017 – Actualidad',
+      tl5Year: '2017',
       tl5: 'Líder técnico: revisión de código, decisiones de arquitectura práctica y acompañamiento de equipos pequeños.',
       tl6: 'Soporte técnico de sistemas administrativos y control de inventario en Venezuela.',
       systemsHeading: 'Sistemas que toqué',
@@ -232,12 +232,12 @@
       contactStudioHeading: 'Cuéntame qué pasa con tu sistema.',
       contactHint:
         'Para darte una respuesta útil desde el primer correo, dime qué sistema tienen hoy, qué está fallando o qué necesitan construir y en qué plazo. Si no soy la persona indicada o lo que piden no tiene sentido técnico, te lo diré de frente.',
-      contactLinkedInDesc: 'Historial laboral y perfil profesional de José Luis Tovar Fernández.',
+      contactLinkedInDesc: 'Mi historial laboral y mi perfil profesional: dónde he trabajado y qué he hecho.',
       contactGitHubDesc: 'Código público, herramientas y repositorios que mantengo.',
       contactTzTitle: 'Zona horaria',
       contactTzDesc: 'Bogotá, Colombia (UTC-5). Trabajo en remoto con equipos de América y Europa.',
       contactLangTitle: 'Idiomas',
-      contactLangDesc: 'Español nativo e inglés B1, suficiente para leer documentación técnica y trabajar en equipos distribuidos.',
+      contactLangDesc: 'Español nativo, e inglés diario en documentación técnica y al programar, suficiente para trabajar con equipos distribuidos.',
 
       /* Footer & Lightbox */
       footerCopyright: '© 2027 José Tovar',
@@ -257,9 +257,9 @@
           src: 'assets/card-canal-b2b.png',
           alt: 'Ilustración del caso Canal B2B de telecomunicaciones',
           context:
-            'El área comercial dependía de aplicaciones antiguas para vender y facturar, y cada cambio corría el riesgo de frenar la operación diaria.',
+            'El área comercial vendía y facturaba desde aplicaciones Java 8 y JSP. Cualquier cambio podía tumbar la venta del día.',
           work:
-            'Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para evitar cargas manuales y acompañé el desarrollo de aplicaciones nuevas.',
+            'Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para quitar cargas manuales y desarrollé aplicaciones nuevas sobre el mismo backend.',
           tags: 'Java 8, JSP y APIs REST.'
         },
         {
@@ -290,7 +290,7 @@
           src: 'assets/card-reconocimientos.png',
           alt: 'Ilustración del caso Reconocimientos a empresas socialmente responsables',
           context:
-            'No existía ninguna plataforma. Había que armar desde cero el registro de perfiles, las postulaciones y el proceso de votación sin que el sitio cediera en fechas límite.',
+            'Había que armar desde cero el registro de perfiles, las postulaciones y la votación, y el sitio tenía que aguantar el pico de fechas límite.',
           work:
             'Construí el backend en Laravel, la interfaz en Vue y el modelo de datos en MySQL para sostener todo el flujo de postulación y votación de forma ordenada.',
           tags: 'Laravel, Vue y MySQL.'
@@ -341,7 +341,7 @@
         'Si alguien te asegura que meter un modelo de lenguaje arregla datos desordenados, pregúntale quién va a pagar la factura mensual cuando el problema de fondo siga intacto.',
       noAiH2_3: 'Cuándo sí vale la pena integrarla',
       noAiP3:
-        'La IA brilla cuando hay volumen repetitivo de texto desordenado: clasificar tickets entrantes, extraer campos de correos o PDFs variados y preparar borradores que luego revisa una persona. Ahí sí le devuelve horas reales al equipo y el retorno es evidente sin inventar números mágicos.',
+        'La IA sirve cuando hay volumen repetitivo de texto desordenado: clasificar tickets entrantes, extraer campos de correos o PDFs variados y preparar borradores que luego revisa una persona. Ahí el ahorro se mide: menos horas en tareas mecánicas y más en lo que necesita criterio.',
 
       /* Blog Article 3: Cómo audito el código */
       auditH1: 'Cómo audito el código que escribe un modelo',
@@ -380,14 +380,14 @@
       menuLabel: 'Menu',
 
       /* Home */
-      heroTitle: 'I put AI into systems already in production.<br>And review what it writes.',
+      heroTitle: 'I integrate AI into systems that are already in production.<br>And I review what it writes.',
       heroDescription:
-        'Since 2011 I have been fixing and modernizing software that keeps real operations running. Now I also integrate models, agents, and MCP servers under one rule: nothing written by AI reaches production until a human understands and tests it.',
+        'Since 2011 I have been fixing and modernizing software companies use every day to invoice, sell, and ship. I also integrate models, agents, and MCP servers under one rule: nothing written by AI reaches production until a human understands and tests it.',
       heroStack:
         'I work with Java, Spring Boot, .NET, Node.js, Python, PostgreSQL, and REST APIs so web apps stay online and company data stays organized and accessible.',
       casesTitle: 'Cases.',
       casesSubtitle:
-        'Real systems where code had to be fixed, connected, or built without stopping daily business operations.<br>No buzzwords or tall tales: what the problem was, what I built, and which tools solved it.',
+        'Systems that were already in use, where something had to be fixed, connected, or built without slowing the business down.<br>No buzzwords or tall tales: what the problem was, what I built, and which tools solved it.',
       card0Meta: 'Chile, 2022–2023',
       card0Title: 'B2B Channel.',
       card1Meta: 'Argentina, 2022',
@@ -405,14 +405,14 @@
       casesPageTitle: 'Cases: what was there and how it ended up.',
       casesPageLead:
         'Each project explains what the business needed, what I built or repaired, and the exact tools used. I never show private screenshots or client names because confidentiality is not optional.',
-      casesRailTitle: 'Real work, not weekend demos',
+      casesRailTitle: 'Systems that were already in use',
       casesRailCopy:
-        'Click any case to read the full breakdown. When a system is already handling live users and billing, improvising gets expensive fast.',
+        'Not demos or prototypes: each one was already billing, with people working on it every day. Click any case to read the detail.',
       caseDetail1Title: 'B2B Telecom Channel',
       caseDetail1Ctx:
-        'Sales and billing teams relied on aging applications every day, and any careless change risked stalling daily operations.',
+        'Sales and billing ran on Java 8 and JSP applications. Any careless change could take that day’s sales down.',
       caseDetail1Work:
-        'I optimized Java 8 and JSP components so pages stayed responsive, connected external APIs to remove manual re-entry, and supported the rollout of new applications.',
+        'I optimized the Java 8 and JSP components so the system stayed stable, connected external APIs to remove manual data entry, and built new applications on the same backend.',
       caseDetail2Title: 'Procurement, Tenders & Auctions',
       caseDetail2Ctx:
         'A transactional platform where multiple departments handled purchasing, tenders, and users simultaneously and needed numbers to match across modules.',
@@ -425,7 +425,7 @@
         'I built .NET REST APIs backed by SQL Server, an Angular frontend, and Azure deployment so records stayed centralized and easy to audit.',
       caseDetail4Title: 'CSR Recognition Platform',
       caseDetail4Ctx:
-        'There was no existing system. Everything had to be built from scratch—profiles, nominations, and voting—without crashing near submission deadlines.',
+        'Profiles, nominations and voting had to be built from scratch, and the site had to survive the deadline peaks.',
       caseDetail4Work:
         'I built the Laravel backend, Vue interface, and MySQL data model to support the entire nomination and voting flow cleanly.',
       problemsTitle: 'What I fix.',
@@ -434,10 +434,10 @@
       prob1Title: 'Legacy code nobody wants to touch',
       prob1Desc:
         'Java 8, JSP, or older .NET apps where an entire module lives inside one person’s head. I read, document what it actually does, and only then touch it so the business keeps moving.',
-      prob2Title: 'AI bolted on in a hurry',
+      prob2Title: 'AI code nobody reviewed',
       prob2Desc:
         'Generated code nobody read, prompts leaking client information, and agents given admin rights because it was faster. I inspect what goes in, what comes out, and what gets logged.',
-      prob3Title: 'Queries that freeze as history grows',
+      prob3Title: 'Reports that freeze as the table grows',
       prob3Desc:
         'Reports taking minutes because tables grew and nobody added proper indexes or separated heavy queries. I measure the bottleneck, fix the database, and users get their data back in seconds.',
       prob4Title: 'Terrifying Friday deployments',
@@ -451,17 +451,17 @@
         'When every developer ships differently and nobody reviews code, maintenance gets slow and costly. I put simple branching and review rules in place that the team can actually keep up with.',
 
       /* IA */
-      aiPageTitle: 'Applied AI, with zero magic tricks.',
+      aiPageTitle: 'AI in production, with code review.',
       aiPageLead:
         'I use models, agents, and MCP servers in real systems when they genuinely save work. If plain code or fixing a database table is the better answer, I tell you before you waste money on tokens.',
       ai1Title: 'Models inside everyday tools',
       ai1Desc:
         'I wire API models into internal tools teams already open daily to classify messy text, extract fields from documents, and draft responses a human can quickly approve.',
       ai1Rule: 'If a task happens once a month, skip the model: a plain script costs less and breaks less.',
-      ai2Title: 'Agents with strict permissions',
+      ai2Title: 'Agents with a narrow scope',
       ai2Desc:
         'An agent only gets the minimum tools required for its job, full logging of every action, and human confirmation before changing live records or sending anything outside.',
-      ai2Rule: 'Giving an agent unrestricted access is not bold—it is scheduling an outage.',
+      ai2Rule: 'An agent with open permissions touches things nobody asked for. Every tool it uses has a defined scope.',
       ai3Title: 'MCP Servers',
       ai3Desc:
         'I connect models to internal data and tools via MCP using dedicated credentials and read-only permissions whenever writing is unnecessary.',
@@ -527,7 +527,7 @@
       aboutSubtitle:
         'I do not promise miracles and I will not claim AI fixes every problem. I work with what you actually have and tell you honestly when an idea does not make technical sense.',
       aboutP1:
-        'I started in 2011 doing technical support in Venezuela, fixing live administrative software. That taught me the most useful lesson in engineering: when an app goes down, real people cannot invoice or finish their workday.',
+        'I started in 2011 in technical support in Venezuela, with administrative systems that fell over mid-month. Nothing since has changed my mind: the problem in software is not a lack of technology, it is that nobody wants to touch what already works. I do. I am not the best programmer in the world, but I leave things working and documented for whoever comes next.',
       aboutP2:
         'I work remotely with teams and businesses across Venezuela, Chile, Argentina, Ecuador, Mexico, and Spain. Since 2017 I have led small technical teams, and I would much rather review a pull request on time than give pep talks.',
       aboutP3:
@@ -538,9 +538,9 @@
       aboutStat2: 'Remote work',
       aboutRemoteCopy:
         'Working from Bogotá with teams and companies across Venezuela, Chile, Argentina, Ecuador, Mexico, and Spain.',
-      aboutReviewHeadline: 'I work with AI every day, not blindly.',
+      aboutReviewHeadline: 'I use AI every day, and that is exactly why I review it.',
       aboutMetaNote:
-        'Higher Technician in Computer Science from Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Native Spanish, English B1.',
+        'Higher Technician in Computer Science from Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Native Spanish, day-to-day English in technical documentation and while coding.',
       timelineTitle: 'Production track record',
       tl0Role: 'Full Stack Developer & AI Engineer',
       tl0Year: '2023 – Present',
@@ -550,11 +550,11 @@
         '<strong>AI automation:</strong> integrating language models and custom tools (skills and hooks) to review code automatically, prevent errors, and save hours on repetitive tasks.',
       tl0Item3:
         '<strong>Secure deployment:</strong> managing AWS services on Linux with Docker and CI/CD, protecting access with JWT and isolated secrets management.',
-      tl1: 'B2B Telecom Channel in Chile, maintaining and improving critical systems in Java 8 and JSP.',
-      tl2: 'Procurement, tenders, and auctions platform in Argentina, built with Spring Boot, React, and PostgreSQL.',
+      tl1: 'B2B telecom channel in Chile with Java 8 and JSP, and a procurement, tenders and auctions platform in Argentina with Spring Boot, React and PostgreSQL.',
+      tl2: 'B2B telecom channel in Chile with Java 8 and JSP, and a procurement, tenders and auctions platform in Argentina with Spring Boot, React and PostgreSQL.',
       tl3: 'CSR recognition platform in Mexico, built from scratch using Laravel, Vue, and MySQL.',
       tl4: 'Internal overtime tracking system built with .NET, Angular, SQL Server, and Azure deployment.',
-      tl5Year: '2017 – Present',
+      tl5Year: '2017',
       tl5: 'Tech Lead: code reviews, practical architecture decisions, and mentoring small engineering teams.',
       tl6: 'Technical support for administrative and inventory control systems in Venezuela.',
       systemsHeading: 'Systems I worked on',
@@ -596,12 +596,12 @@
       contactStudioHeading: 'Tell me what is going on with your system.',
       contactHint:
         'To give you a straight answer from the first reply, let me know what system you have today, what is failing or needs to be built, and your timeline. If I am not the right fit or the idea makes no technical sense, I will tell you upfront.',
-      contactLinkedInDesc: 'Work history and professional profile of José Luis Tovar Fernández.',
+      contactLinkedInDesc: 'My work history and professional profile: where I have worked and what I have done.',
       contactGitHubDesc: 'Public code, tools, and repositories I maintain.',
       contactTzTitle: 'Timezone',
       contactTzDesc: 'Bogotá, Colombia (UTC-5). Remote work with teams across the Americas and Europe.',
       contactLangTitle: 'Languages',
-      contactLangDesc: 'Native Spanish and English B1, comfortable reading technical docs and working with distributed teams.',
+      contactLangDesc: 'Native Spanish, and day-to-day English in technical documentation and while coding, enough to work with distributed teams.',
 
       /* Footer & Lightbox */
       footerCopyright: '© 2027 José Tovar',
@@ -621,9 +621,9 @@
           src: 'assets/card-canal-b2b.png',
           alt: 'Illustration for B2B Telecom Channel case',
           context:
-            'Sales and billing teams relied on aging applications every day, and any careless change risked stalling daily operations.',
+            'Sales and billing ran on Java 8 and JSP applications. Any careless change could take that day’s sales down.',
           work:
-            'I optimized Java 8 and JSP components so pages stayed responsive, connected external APIs to remove manual re-entry, and supported the rollout of new applications.',
+            'I optimized the Java 8 and JSP components so the system stayed stable, connected external APIs to remove manual data entry, and built new applications on the same backend.',
           tags: 'Java 8, JSP, and REST APIs.'
         },
         {
@@ -654,7 +654,7 @@
           src: 'assets/card-reconocimientos.png',
           alt: 'Illustration for CSR Recognition Platform case',
           context:
-            'There was no existing system. Everything had to be built from scratch—profiles, nominations, and voting—without crashing near submission deadlines.',
+            'Profiles, nominations and voting had to be built from scratch, and the site had to survive the deadline peaks.',
           work:
             'I built the Laravel backend, Vue interface, and MySQL data model to support the entire nomination and voting flow cleanly.',
           tags: 'Laravel, Vue, and MySQL.'
@@ -705,7 +705,7 @@
         'If someone tells you a language model will magically fix disorganized data, ask them who is paying the monthly bill while the root problem sits untouched.',
       noAiH2_3: 'When AI actually earns its keep',
       noAiP3:
-        'AI shines when there is repetitive volume of messy text: sorting incoming support tickets, pulling fields out of inconsistent emails or PDFs, and drafting responses a human reviews. That gives real hours back to the team without needing invented projections.',
+        'AI shines when there is a repetitive volume of messy text: sorting incoming support tickets, pulling fields out of inconsistent emails or PDFs, and drafting responses a human reviews. There the saving is measurable: fewer hours on mechanical work, more on what needs judgement.',
 
       /* Blog Article 3: Auditing AI code */
       auditH1: 'How I audit code written by a model',

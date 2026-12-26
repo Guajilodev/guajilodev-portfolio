@@ -1716,3 +1716,94 @@
     transition: none;
   }
 }
+
+/* feedback portafolio.md */
+.subpage-hero-inner {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.subpage-lead {
+  margin-left: 0;
+  max-width: 680px;
+}
+.section-bar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.section-bar-note {
+  text-align: left;
+  max-width: 680px;
+}
+.cases-editorial-rail {
+  position: static;
+  padding: 0;
+}
+.warm-matrix-grid .solid-card {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  color: #ffffff;
+}
+.warm-matrix-grid .solid-card p {
+  color: var(--text-secondary);
+}
+
+.ia-center-visual {
+  background: var(--c-jasmine);
+  border: 0;
+  overflow: visible;
+}
+.ia-center-visual .ia-center-overlay { padding: 0; }
+
+/* La lista de revisión vive sin rectángulos */
+.audit-checklist-grid .solid-card {
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 6px;
+}
+.audit-checklist-grid .audit-check-name { color: #ffffff; }
+
+/* mag-scrim: darker so the card copy reads over the photo */
+.mag-scrim,
+.mag-card--wide .mag-scrim {
+  background: linear-gradient(180deg, rgba(4, 19, 46, 0.92) 0%, rgba(4, 19, 46, 0.78) 50%, rgba(4, 19, 46, 0.97) 100%);
+}
+.mag-card--wide .mag-scrim {
+  background: linear-gradient(90deg, rgba(4, 19, 46, 0.94) 0%, rgba(4, 19, 46, 0.7) 60%, rgba(4, 19, 46, 0.92) 100%);
+}
+
+/* Sobre mí: feedback portafolio.md */
+.about-bento-card { justify-content: flex-start; }
+.about-plain { padding: 0; background: transparent; }
+.about-plain h2 { color: #ffffff; }
+.about-plain p,
+.about-plain .about-meta-note { color: var(--text-secondary); }
+
+.about-work-grid .warm-matrix-cell {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+}
+.about-work-grid .warm-matrix-cell h3 { color: #ffffff; }
+.about-work-grid .warm-matrix-cell p { color: var(--text-secondary); }
+.about-work-grid .work-step-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.24);
+  margin-bottom: 6px;
+}
+
+.stack-band--outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+.stack-band--outline .stack-tier { color: #ffffff; }
+.stack-band--outline .stack-items { color: var(--text-secondary); }

@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://guajilodev.com/assets/jose-portrait.jpg">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="pages.css">
@@ -35,7 +36,7 @@
 
       <header class="site-header is-wide">
         <div class="container header-inner">
-          <a href="index.html" class="brand-wordmark" aria-label="Guajilodev — Inicio">Guajilodev</a>
+          <a href="index.html" class="brand-wordmark" aria-label="Inicio de Guajilodev"><img class="brand-icon" src="assets/logo-icon.png" alt="" width="30" height="30">Guajilodev</a>
           <nav class="primary-nav" aria-label="Navegación principal">
             <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
               <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
@@ -71,18 +72,18 @@
       <section class="inner-section">
         <div class="container">
           <div class="about-bento-grid">
-            <article class="solid-card bg-cornsilk about-bento-tall">
+            <article class="about-bento-tall about-plain">
               <div class="about-portrait-pill">
                 <img src="assets/jose-portrait.jpg" alt="Retrato de José Tovar" width="400" height="400">
               </div>
               <div>
                 <h2>José Tovar</h2>
                 <p data-i18n="aboutP1">
-                  Empecé en 2011 en soporte técnico en Venezuela arreglando sistemas administrativos en producción. Ahí aprendí lo más importante de este oficio: cuando una aplicación se cae, hay gente real que no puede facturar ni cerrar su día.
+                  Empecé en 2011 en soporte técnico en Venezuela, con sistemas administrativos que se caían a mitad de mes. Desde entonces no he cambiado de opinión: el problema de la informática no es que falte tecnología, es que nadie quiere tocar lo que ya funciona. Yo sí lo toco. No soy el mejor programador del mundo, pero dejo las cosas funcionando y explicadas para quien venga después.
                 </p>
               </div>
               <p class="about-meta-note" data-i18n="aboutMetaNote">
-                TSU en Informática por el Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Español nativo, inglés B1.
+                TSU en Informática por el Instituto Universitario San Francisco (IUSF) de Fe y Alegría. Español nativo, inglés diario en documentación técnica y al programar.
               </p>
             </article>
 
@@ -102,17 +103,10 @@
 
             <article class="solid-card bg-papaya about-bento-wide">
               <div>
-                <h3 data-i18n="aboutReviewHeadline">Trabajo con IA todos los días, no le creo a ciegas.</h3>
+                <h3 data-i18n="aboutReviewHeadline">Uso IA todos los días, y por eso mismo la reviso.</h3>
                 <p data-i18n="aboutP3">
                   Uso modelos y agentes todos los días para programar más rápido, pero eso me volvió todavía más estricto al revisar. Que una máquina escriba cincuenta líneas en dos segundos no te exime de entenderlas ni de probarlas.
                 </p>
-              </div>
-              <div class="quote-inset-card">
-                <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-                <p data-i18n="aboutP2">
-                  Trabajo en remoto con equipos y empresas en Venezuela, Chile, Argentina, Ecuador, México y España. Desde 2017 lidero equipos técnicos pequeños, y prefiero mil veces revisar un pull request a tiempo que dar discursos motivacionales.
-                </p>
-                <span class="quote-author">José Tovar, Bogotá</span>
               </div>
             </article>
           </div>
@@ -131,12 +125,8 @@
                   </ul>
                 </li>
                 <li>
-                  <span class="timeline-year">2022 – 2023</span>
-                  <p data-i18n="tl1">Canal B2B de telecomunicaciones en Chile, manteniendo y mejorando sistemas críticos en Java 8 y JSP.</p>
-                </li>
-                <li>
                   <span class="timeline-year">2022</span>
-                  <p data-i18n="tl2">Plataforma de compras, licitaciones y subastas en Argentina, con Spring Boot, React y PostgreSQL.</p>
+                  <p data-i18n="tl2">Canal B2B de telecomunicaciones en Chile con Java 8 y JSP, y plataforma de compras, licitaciones y subastas en Argentina con Spring Boot, React y PostgreSQL.</p>
                 </li>
                 <li>
                   <span class="timeline-year">2021</span>
@@ -147,7 +137,7 @@
                   <p data-i18n="tl4">Sistema interno de control de horas extras con .NET, Angular, SQL Server y despliegue en Azure.</p>
                 </li>
                 <li>
-                  <span class="timeline-year" data-i18n="tl5Year">2017 – Actualidad</span>
+                  <span class="timeline-year" data-i18n="tl5Year">2017</span>
                   <p data-i18n="tl5">Líder técnico: revisión de código, decisiones de arquitectura práctica y acompañamiento de equipos pequeños.</p>
                 </li>
                 <li>
@@ -173,16 +163,19 @@
             </div>
           </div>
 
-          <div class="warm-matrix-grid warm-matrix-grid--spaced">
-            <article class="solid-card bg-dust warm-matrix-cell">
+          <div class="warm-matrix-grid warm-matrix-grid--spaced about-work-grid">
+            <article class="warm-matrix-cell about-work-step">
+              <span class="work-step-num" aria-hidden="true">1</span>
               <h3 data-i18n="work1Title">Primero entiendo el negocio</h3>
               <p data-i18n="work1Desc">No toco una línea de código sin saber para qué sirve el sistema, quién lo usa todos los días y qué cuesta que se detenga.</p>
             </article>
-            <article class="solid-card bg-apricot warm-matrix-cell">
+            <article class="warm-matrix-cell about-work-step">
+              <span class="work-step-num" aria-hidden="true">2</span>
               <h3 data-i18n="work2Title">Cambios chicos y verificables</h3>
               <p data-i18n="work2Desc">Prefiero avanzar paso a paso y probar cada ajuste. Si el código lo sugirió un modelo, se lee línea por línea antes de integrarlo.</p>
             </article>
-            <article class="solid-card bg-ash-sage warm-matrix-cell">
+            <article class="warm-matrix-cell about-work-step">
+              <span class="work-step-num" aria-hidden="true">3</span>
               <h3 data-i18n="work3Title">Orden para quien venga después</h3>
               <p data-i18n="work3Desc">Dejo el código documentado, las decisiones explicadas y al equipo entendiendo cómo funciona para que no dependan de mí para siempre.</p>
             </article>
@@ -192,7 +185,7 @@
             <h2 class="section-bar-title" data-i18n="stackTitle">Stack.</h2>
           </div>
 
-          <div class="solid-card bg-cornsilk stack-band">
+          <div class="stack-band stack-band--outline">
             <div class="stack-row">
               <h3 class="stack-tier" data-i18n="stackTier1">Uso todos los días</h3>
               <p class="stack-items" data-i18n="stackItems1">Java, C#/.NET, PHP, JavaScript, TypeScript, SQL y Git. Con esto mantengo backends estables, consultas rápidas y un historial ordenado de cambios.</p>
@@ -221,7 +214,7 @@
       </div>
 
       <div class="container footer-content">
-        <a href="#inicio" class="footer-wordmark" aria-label="Volver arriba — Guajilodev">Guajilodev</a>
+        <a href="#inicio" class="footer-wordmark" aria-label="Volver arriba">Guajilodev</a>
         <div class="footer-meta-row">
           <p class="footer-copyright" data-i18n="footerCopyright">&copy; 2027 José Tovar</p>
           <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>

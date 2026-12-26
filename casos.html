@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://guajilodev.com/assets/card-licitaciones.png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="pages.css">
@@ -35,7 +36,7 @@
 
       <header class="site-header is-wide">
         <div class="container header-inner">
-          <a href="index.html" class="brand-wordmark" aria-label="Guajilodev — Inicio">Guajilodev</a>
+          <a href="index.html" class="brand-wordmark" aria-label="Inicio de Guajilodev"><img class="brand-icon" src="assets/logo-icon.png" alt="" width="30" height="30">Guajilodev</a>
           <nav class="primary-nav" aria-label="Navegación principal">
             <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
               <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
@@ -71,10 +72,10 @@
       <section class="inner-section">
         <div class="container">
           <div class="cases-showcase-split">
-            <aside class="solid-card bg-cornsilk cases-editorial-rail">
-              <h2 class="cases-rail-title" data-i18n="casesRailTitle">Trabajo real, no demos de fin de semana</h2>
+            <aside class="cases-editorial-rail">
+              <h2 class="cases-rail-title" data-i18n="casesRailTitle">Sistemas que ya estaban en uso</h2>
               <p class="cases-rail-copy" data-i18n="casesRailCopy">
-                Haz clic en cualquier caso para leer el detalle completo. Si un sistema ya factura y tiene usuarios encima, improvisar sale caro.
+                No son demos ni prototipos: cada uno es un sistema que ya facturaba y tenía gente trabajando encima. Haz clic en cualquiera para ver el detalle.
               </p>
             </aside>
 
@@ -85,8 +86,8 @@
                 </div>
                 <p class="case-location" data-i18n="card0Meta">Chile, 2022–2023</p>
                 <h2 data-i18n="caseDetail1Title">Canal B2B de telecomunicaciones</h2>
-                <p class="case-editorial-desc" data-i18n="caseDetail1Ctx">El área comercial dependía de aplicaciones antiguas para vender y facturar, y cada cambio corría el riesgo de frenar la operación diaria.</p>
-                <p class="case-editorial-desc" data-i18n="caseDetail1Work">Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para evitar cargas manuales y acompañé el desarrollo de aplicaciones nuevas.</p>
+                <p class="case-editorial-desc" data-i18n="caseDetail1Ctx">El área comercial vendía y facturaba desde aplicaciones Java 8 y JSP. Cualquier cambio podía tumbar la venta del día.</p>
+                <p class="case-editorial-desc" data-i18n="caseDetail1Work">Optimicé los componentes en Java 8 y JSP para que el sistema respondiera estable, integré APIs externas para quitar cargas manuales y desarrollé aplicaciones nuevas sobre el mismo backend.</p>
                 <div class="case-editorial-foot">
                   <span class="case-editorial-stack" data-i18n="caseStack0">Java 8, JSP y APIs REST.</span>
                   <span class="case-arrow-btn" aria-hidden="true">&rarr;</span>
@@ -127,7 +128,7 @@
                 </div>
                 <p class="case-location" data-i18n="card3Meta">México, 2021</p>
                 <h2 data-i18n="caseDetail4Title">Reconocimientos a empresas socialmente responsables</h2>
-                <p class="case-editorial-desc" data-i18n="caseDetail4Ctx">No existía ninguna plataforma. Había que armar desde cero el registro de perfiles, las postulaciones y el proceso de votación sin que el sitio cediera en fechas límite.</p>
+                <p class="case-editorial-desc" data-i18n="caseDetail4Ctx">Había que armar desde cero el registro de perfiles, las postulaciones y la votación, y el sitio tenía que aguantar el pico de fechas límite.</p>
                 <p class="case-editorial-desc" data-i18n="caseDetail4Work">Construí el backend en Laravel, la interfaz en Vue y el modelo de datos en MySQL para sostener todo el flujo de postulación y votación de forma ordenada.</p>
                 <div class="case-editorial-foot">
                   <span class="case-editorial-stack" data-i18n="caseStack3">Laravel, Vue y MySQL.</span>
@@ -166,7 +167,7 @@
                 <circle cx="28" cy="28" r="2.2" fill="#101926"/>
                 <path d="M39 39l13 13" stroke="#101926" stroke-width="2.4" stroke-linecap="round"/>
               </svg>
-              <h3 data-i18n="prob2Title">IA metida a las apuradas</h3>
+              <h3 data-i18n="prob2Title">Código de IA que nadie revisó</h3>
               <p data-i18n="prob2Desc">Código generado que nadie revisó, prompts con datos sensibles de clientes y agentes con permisos de administrador porque «así funcionaba rápido». Reviso qué entra, qué sale y qué queda registrado.</p>
             </article>
 
@@ -176,7 +177,7 @@
                 <path d="M14 18v24c0 3.6 8 6.5 18 6.5s18-2.9 18-6.5V18" stroke="#101926" stroke-width="2"/>
                 <path d="M14 30c0 3.6 8 6.5 18 6.5s18-2.9 18-6.5" stroke="#101926" stroke-width="1.8" stroke-dasharray="3 3"/>
               </svg>
-              <h3 data-i18n="prob3Title">Consultas que se congelan con el histórico</h3>
+              <h3 data-i18n="prob3Title">Reportes que se congelan cuando la tabla crece</h3>
               <p data-i18n="prob3Desc">Reportes que tardan minutos porque la tabla creció y nadie puso índices ni separó consultas. Mido dónde se frena, corrijo la base de datos y el usuario vuelve a tener su información en segundos.</p>
             </article>
 
@@ -223,7 +224,7 @@
       </div>
 
       <div class="container footer-content">
-        <a href="#inicio" class="footer-wordmark" aria-label="Volver arriba — Guajilodev">Guajilodev</a>
+        <a href="#inicio" class="footer-wordmark" aria-label="Volver arriba">Guajilodev</a>
         <div class="footer-meta-row">
           <p class="footer-copyright" data-i18n="footerCopyright">&copy; 2027 José Tovar</p>
           <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
