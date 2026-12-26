@@ -1819,3 +1819,40 @@
   margin: 0;
   color: rgba(255, 255, 255, 0.2);
 }
+
+/* icon in the footer wordmark */
+.footer-wordmark { display: inline-flex; align-items: center; gap: 0.45rem; }
+.footer-icon { width: 24px; height: 24px; display: block; flex: none; }
+
+/* Cases rail: sticky again and readable without the card background */
+.cases-editorial-rail { position: sticky; top: 44px; padding: 0; }
+.cases-rail-title { color: #ffffff; }
+.cases-rail-copy { color: var(--text-secondary); }
+
+/* "Qué ataco" cells: light text and light icons on the dark canvas */
+.warm-matrix-grid .warm-matrix-cell h3 { color: #ffffff; }
+.warm-matrix-grid .warm-matrix-cell p { color: var(--text-secondary); }
+.warm-matrix-grid .duotone-icon [stroke="#101926"] { stroke: rgba(255, 255, 255, 0.82); }
+.warm-matrix-grid .duotone-icon [fill="#101926"] { fill: rgba(255, 255, 255, 0.82); }
+
+/* IA centre card: same treatment as the Home case cards, with its illustration */
+.ia-center-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(ellipse 88% 66% at 50% 36%, rgba(36, 114, 198, 0.32) 0%, rgba(10, 38, 86, 0.74) 54%, rgba(4, 18, 46, 0.98) 100%),
+    var(--bg-card);
+}
+.ia-center-img { display: block; width: 100%; height: auto; }
+.ia-center-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; }
+.ia-center-body h2 { font-size: 21px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; color: #ffffff; }
+.ia-center-body p { font-size: 15px; line-height: 1.66; color: var(--text-secondary); }
+
+/* About: the review block spans the full width of its card */
+.about-bento-wide { grid-template-columns: 1fr; }
+
+/* Stack keeps the same rounded corners as the other cards */
+.stack-band--outline { border-radius: 24px; }
