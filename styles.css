@@ -1143,12 +1143,12 @@ dialog.site-dialog::backdrop {
 
 /* the logo is the artwork itself: no wordmark text next to it */
 .brand-wordmark { display: inline-flex; align-items: center; }
-.brand-logo { width: 220px; height: auto; display: block; flex: none; }
+.brand-logo { width: 180px; height: auto; display: block; flex: none; }
 .footer-wordmark { display: inline-flex; align-items: center; justify-content: center; }
-.footer-logo { width: 150px; height: auto; display: block; flex: none; }
+.footer-logo { width: 130px; height: auto; display: block; flex: none; }
 
 @media (max-width: 960px) {
-  .brand-logo { width: 160px; }
+  .brand-logo { width: 140px; }
 }
 @media (max-width: 720px) {
   .brand-logo { width: 120px; }
