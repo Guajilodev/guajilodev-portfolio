@@ -1143,6 +1143,6 @@ dialog.site-dialog::backdrop {
 
 /* the logo is the artwork itself: no wordmark text next to it */
 .brand-wordmark { display: inline-flex; align-items: center; }
-.brand-logo { width: 44px; height: 44px; display: block; flex: none; }
+.brand-logo { width: 48px; height: 48px; display: block; flex: none; }
 .footer-wordmark { display: inline-flex; align-items: center; justify-content: center; }
 .footer-logo { width: 34px; height: 34px; display: block; flex: none; }
