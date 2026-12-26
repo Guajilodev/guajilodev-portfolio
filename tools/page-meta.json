@@ -1,0 +1,86 @@
+{
+  "es": {
+    "/": {
+      "title": "Desarrollador senior full stack con IA · José Tovar",
+      "desc": "Desarrollador senior full stack con IA. Construyo y ordeno plataformas web: backend, frontend, datos y automatización, con criterio de ingeniería."
+    },
+    "/blog": {
+      "title": "Blog · José Tovar (Guajilodev)",
+      "desc": "Artículos de José Tovar sobre desarrollo, IA aplicada, auditoría de código generado por modelos y seguridad web. Casos reales, sin humo."
+    },
+    "/blog-auditar-ia": {
+      "title": "Cómo audito el código que escribe un modelo · Guajilodev",
+      "desc": "Cómo audito el código que escribe un modelo: qué reviso, en qué orden y por qué una respuesta convincente puede estar mal hecha antes de llegar a producción."
+    },
+    "/blog-cuando-no-ia": {
+      "title": "Cuándo no usar IA · Guajilodev",
+      "desc": "Cuándo no usar IA: los casos donde un modelo suma riesgo o costo en lugar de resolver el problema, y qué conviene hacer en su lugar."
+    },
+    "/blog-owasp": {
+      "title": "Cómo apliqué el OWASP Top 10 en este sitio · Guajilodev",
+      "desc": "Cómo apliqué el OWASP Top 10 en este sitio: qué controles puse, qué dejé fuera y cómo lo verifiqué antes de publicar."
+    },
+    "/casos": {
+      "title": "Casos de trabajo · José Tovar",
+      "desc": "Casos de trabajo: qué había antes, qué construí y cómo quedó. Plataformas transaccionales, backends, modelos de datos y automatización."
+    },
+    "/contacto": {
+      "title": "Contacto · José Tovar",
+      "desc": "Escríbeme si algo se rompió o necesitas ordenar un proyecto. Contacto directo por correo, sin formularios que se pierden."
+    },
+    "/ia": {
+      "title": "IA aplicada y revisión de código · José Tovar",
+      "desc": "IA aplicada y revisión de código: integración por API, agentes con permisos mínimos y validación humana antes de tocar datos reales."
+    },
+    "/sobre-mi": {
+      "title": "Sobre mí · José Tovar",
+      "desc": "Quién soy y cómo trabajo: desarrollador senior full stack con criterio de negocio y código que se sostiene en producción."
+    },
+    "/404": {
+      "title": "Página no encontrada · Guajilodev",
+      "desc": "Página no encontrada. Vuelve al inicio para ver los casos, la IA aplicada y los artículos."
+    }
+  },
+  "en": {
+    "/": {
+      "title": "Senior full-stack developer with AI · José Tovar",
+      "desc": "Senior full-stack developer with AI. I build and tidy web platforms: backend, frontend, data and automation, with engineering judgement."
+    },
+    "/blog": {
+      "title": "Blog · José Tovar (Guajilodev)",
+      "desc": "Articles by José Tovar on development, applied AI, auditing model-generated code and web security. Real cases, no hype."
+    },
+    "/blog-auditar-ia": {
+      "title": "How I audit code written by a model · Guajilodev",
+      "desc": "How I audit code written by a model: what I check, in what order, and why a convincing answer can still be wrong before it ships."
+    },
+    "/blog-cuando-no-ia": {
+      "title": "When not to use AI · Guajilodev",
+      "desc": "When not to use AI: the cases where a model adds risk or cost instead of solving the problem, and what to do instead."
+    },
+    "/blog-owasp": {
+      "title": "How I applied the OWASP Top 10 to this site · Guajilodev",
+      "desc": "How I applied the OWASP Top 10 to this site: which controls I put in, which I left out and how I verified them before shipping."
+    },
+    "/casos": {
+      "title": "Case studies · José Tovar",
+      "desc": "Case studies: what was there before, what I built and how it ended up. Transactional platforms, backends, data models and automation."
+    },
+    "/contacto": {
+      "title": "Contact · José Tovar",
+      "desc": "Write to me if something broke or you need to sort out a project. Direct contact by email, no forms that get lost."
+    },
+    "/ia": {
+      "title": "Applied AI and code review · José Tovar",
+      "desc": "Applied AI and code review: API integration, least-privilege agents and human validation before touching real data."
+    },
+    "/sobre-mi": {
+      "title": "About me · José Tovar",
+      "desc": "Who I am and how I work: senior full-stack developer with business judgement and code that holds up in production."
+    },
+    "/404": {
+      "title": "Page not found · Guajilodev",
+      "desc": "Page not found. Go back to the home page to see the case studies, applied AI and the articles."
+    }
+  }
+}

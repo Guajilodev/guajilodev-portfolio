@@ -11,8 +11,14 @@ Fonts are self-hosted, so the site makes no third-party requests.
 - `blog.html` and the three article pages (`blog-owasp.html`, `blog-cuando-no-ia.html`, `blog-auditar-ia.html`)
 - `404.html`
 
-One route per page. The ES/EN switch is a client-side dictionary in `script.js`
-(text, `alt`, page title and description), stored in `localStorage`.
+Each page has a Spanish URL (`/casos`) and an English one (`/en/casos`), linked
+by `hreflang`. The English tree is generated from the Spanish pages and the
+`en` dictionary in `script.js`:
+
+```sh
+npm install      # jsdom, dev-only
+npm run build:en
+```
 
 ## Assets and config
 

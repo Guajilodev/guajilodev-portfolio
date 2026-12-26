@@ -1,0 +1,11 @@
+{
+  "name": "guajilodev",
+  "private": true,
+  "description": "Static portfolio site. The site itself has no runtime dependencies; jsdom is only needed to regenerate the English pages.",
+  "scripts": {
+    "build:en": "node tools/build-en.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

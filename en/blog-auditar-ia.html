@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I audit code written by a model · Guajilodev</title>
+  <meta name="description" content="How I audit code written by a model: what I check, in what order, and why a convincing answer can still be wrong before it ships.">
+  <link rel="canonical" href="https://guajilodev.pages.dev/en/blog-auditar-ia">
+  <link rel="alternate" hreflang="es" href="https://guajilodev.pages.dev/blog-auditar-ia">
+  <link rel="alternate" hreflang="en" href="https://guajilodev.pages.dev/en/blog-auditar-ia">
+  <link rel="alternate" hreflang="x-default" href="https://guajilodev.pages.dev/blog-auditar-ia">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Guajilodev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="How I audit code written by a model · Guajilodev">
+  <meta property="og:description" content="How I audit code written by a model: what I check, in what order, and why a convincing answer can still be wrong before it ships.">
+  <meta property="og:url" content="https://guajilodev.pages.dev/en/blog-auditar-ia">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I audit code written by a model · Guajilodev">
+  <meta name="twitter:description" content="How I audit code written by a model: what I check, in what order, and why a convincing answer can still be wrong before it ships.">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-wrapper">
+    <section class="subpage-hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/assets/hero-bg.jpg" alt="" class="hero-backdrop-img" width="1024" height="682" fetchpriority="high" decoding="async">
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-bottom-fade"></div>
+      </div>
+
+      <header class="site-header is-wide">
+        <div class="container header-inner">
+          <a href="/en/" class="brand-wordmark" aria-label="Guajilodev home"><img class="brand-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" class="nav-list">
+              <li><a href="/en/casos" class="nav-link">Cases</a></li>
+              <li><a href="/en/ia" class="nav-link">AI</a></li>
+              <li><a href="/en/blog" class="nav-link is-current" aria-current="page">Blog</a></li>
+              <li><a href="/en/sobre-mi" class="nav-link">About</a></li>
+              <li><a href="/en/contacto" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="auth-actions" role="group" aria-label="Language">
+            <a class="auth-btn" href="/blog-auditar-ia" hreflang="es">ES</a>
+            <span class="vertical-divider" aria-hidden="true"></span>
+            <a class="auth-btn is-active" href="/en/blog-auditar-ia" hreflang="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-hero-inner">
+        <a href="/en/blog" class="back-to-blog">← Back to blog</a>
+        <h1 class="subpage-title">How I audit code written by a model</h1>
+        <p class="article-hero-meta">December 6, 2026, by José Tovar</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="inner-section">
+        <div class="container">
+          <div class="article-layout">
+            <article class="solid-card bg-cornsilk article-sheet">
+              <figure class="article-cover">
+                <img src="/assets/article-audit.jpg" alt="Audit of code generated by language models" width="1376" height="768" loading="eager">
+              </figure>
+
+              <div class="article-prose">
+                <p>I use language models every day and they save hours of repetitive typing. Trouble starts when someone pastes chat output, sees no error on their laptop, and pushes straight to production. Models write very confident-looking code even when it is wrong.</p>
+
+                <h2>The six things I check before approving a change</h2>
+                <ul>
+                  <li><strong>Input validation:</strong> what happens if a user sends an empty field, huge text, or unexpected characters. Code that assumes clean inputs always breaks eventually.</li>
+                  <li><strong>Data contracts:</strong> verifying field names, types, and response codes still match what the frontend and neighboring services expect so nothing breaks downstream.</li>
+                  <li><strong>Error handling:</strong> removing empty catch blocks that hide silent failures and making sure real errors log useful context without leaking stack traces to users.</li>
+                  <li><strong>Dependencies:</strong> models sometimes hallucinate packages or pull abandoned libraries for tasks the language handles natively. Fewer packages mean fewer surprises later.</li>
+                  <li><strong>Secrets and permissions:</strong> no hardcoded credentials, no broader access than necessary, and always parameterized queries to prevent SQL injection.</li>
+                  <li><strong>Real tests:</strong> testing only the happy path is not enough. Edge cases, invalid inputs, and regression checks prove existing features still work.</li>
+                </ul>
+
+                <h2>A classic bug caught during review</h2>
+                <p>Models routinely suggest building a SQL query by dropping variables straight into a string, selecting every column, and omitting a row limit. On a tiny local test database it looks fine; in production it opens an injection hole and can exhaust server memory when a customer has thousands of records.</p>
+
+                <div class="article-code-block">
+                  <pre><code># Antes: vulnerable a inyección SQL y sin límite de filas
+sql = f"SELECT * FROM ventas WHERE cliente = '{cliente}'"
+
+# Después: consulta parametrizada, columnas explícitas y límite
+sql = (
+    "SELECT id, fecha, total FROM ventas "
+    "WHERE cliente = %s LIMIT 100"
+)
+return db.execute(sql, (cliente,)).fetchall()</code></pre>
+                </div>
+
+                <div class="solid-card bg-dry-sage article-callout">
+                  <p>Generating a function in three seconds saves nothing if you later spend two days recovering data or explaining to a client why the application went down.</p>
+                </div>
+
+                <h2>What the business gets out of this discipline</h2>
+                <p>The team gets the speed benefit of AI to ship features sooner without turning the codebase into an unmaintainable black box. Months later, anyone on the team can still read, trust, and maintain it.</p>
+              </div>
+            </article>
+
+            <aside class="article-aside">
+              <div class="solid-card bg-papaya article-aside-card">
+                <h3>Written by José Tovar</h3>
+                <p>Full-stack developer since 2011. I write about what actually holds up in production and what is worth skipping before burning time and budget.</p>
+              </div>
+
+              <div class="solid-card bg-beige article-aside-card">
+                <h3>Other articles</h3>
+                <ul class="article-next-list">
+                  <li><a href="/en/blog-owasp">How I applied OWASP Top 10 on this site</a></li>
+                  <li><a href="/en/blog-cuando-no-ia">When not to use AI</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-backdrop" aria-hidden="true">
+        <img src="/assets/footer-mesh.jpg" alt="" class="footer-backdrop-img" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="footer-overlay-fade"></div>
+      </div>
+
+      <div class="container footer-content">
+        <a href="#inicio" class="footer-wordmark" aria-label="Back to top"><img class="footer-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+        <div class="footer-meta-row">
+          <p class="footer-copyright">© 2027 José Tovar</p>
+          <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
+          <nav class="footer-nav" aria-label="Contact links">
+            <a href="mailto:guajilodev@proton.me" class="footer-link">Email</a>
+            <a href="https://www.linkedin.com/in/jose-luis-tovar-fernandez/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Guajilodev" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer=""></script>
+
+
+</body></html>

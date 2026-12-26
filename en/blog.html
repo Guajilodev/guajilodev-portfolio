@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog · José Tovar (Guajilodev)</title>
+  <meta name="description" content="Articles by José Tovar on development, applied AI, auditing model-generated code and web security. Real cases, no hype.">
+  <link rel="canonical" href="https://guajilodev.pages.dev/en/blog">
+  <link rel="alternate" hreflang="es" href="https://guajilodev.pages.dev/blog">
+  <link rel="alternate" hreflang="en" href="https://guajilodev.pages.dev/en/blog">
+  <link rel="alternate" hreflang="x-default" href="https://guajilodev.pages.dev/blog">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guajilodev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Blog · José Tovar (Guajilodev)">
+  <meta property="og:description" content="Articles by José Tovar on development, applied AI, auditing model-generated code and web security. Real cases, no hype.">
+  <meta property="og:url" content="https://guajilodev.pages.dev/en/blog">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog · José Tovar (Guajilodev)">
+  <meta name="twitter:description" content="Articles by José Tovar on development, applied AI, auditing model-generated code and web security. Real cases, no hype.">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-wrapper">
+    <section class="subpage-hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/assets/hero-bg.jpg" alt="" class="hero-backdrop-img" width="1024" height="682" fetchpriority="high" decoding="async">
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-bottom-fade"></div>
+      </div>
+
+      <header class="site-header is-wide">
+        <div class="container header-inner">
+          <a href="/en/" class="brand-wordmark" aria-label="Guajilodev home"><img class="brand-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" class="nav-list">
+              <li><a href="/en/casos" class="nav-link">Cases</a></li>
+              <li><a href="/en/ia" class="nav-link">AI</a></li>
+              <li><a href="/en/blog" class="nav-link is-current" aria-current="page">Blog</a></li>
+              <li><a href="/en/sobre-mi" class="nav-link">About</a></li>
+              <li><a href="/en/contacto" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="auth-actions" role="group" aria-label="Language">
+            <a class="auth-btn" href="/blog" hreflang="es">ES</a>
+            <span class="vertical-divider" aria-hidden="true"></span>
+            <a class="auth-btn is-active" href="/en/blog" hreflang="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container subpage-hero-inner">
+        <h1 class="subpage-title">Articles.</h1>
+        <p class="subpage-lead">Short technical notes on basic web security, when to skip AI, and what I check before approving model-generated code.</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="inner-section">
+        <div class="container">
+          <div class="magazine-bento">
+            <article class="mag-card mag-card--wide">
+              <a href="/en/blog-owasp" class="mag-card-link">
+                <img src="/assets/article-owasp.jpg" alt="OWASP Top 10 security" class="mag-bg" width="1376" height="768" loading="lazy">
+                <div class="mag-scrim" aria-hidden="true"></div>
+                <div class="mag-content">
+                  <span class="mag-date">December 6, 2026</span>
+                  <h2 class="mag-title">How I applied OWASP Top 10 on this site</h2>
+                  <p class="mag-excerpt">Which security measures actually matter on a static website to prevent script injection, and what still depends on your server or users.</p>
+                  <span class="mag-pill-cta"><span>Read article</span> →</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="mag-card">
+              <a href="/en/blog-cuando-no-ia" class="mag-card-link">
+                <img src="/assets/article-no-ai.jpg" alt="SQL indexes and judgement on when not to use AI" class="mag-bg" width="1376" height="768" loading="lazy">
+                <div class="mag-scrim" aria-hidden="true"></div>
+                <div class="mag-content">
+                  <span class="mag-date">December 6, 2026</span>
+                  <h2 class="mag-title">When not to use AI</h2>
+                  <p class="mag-excerpt">Why a missing database index cannot be fixed with a prompt, and what questions to ask before paying for a model you do not need.</p>
+                  <span class="mag-pill-cta"><span>Read article</span> →</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="mag-card">
+              <a href="/en/blog-auditar-ia" class="mag-card-link">
+                <img src="/assets/article-audit.jpg" alt="Audit of model-generated code" class="mag-bg" width="1376" height="768" loading="lazy">
+                <div class="mag-scrim" aria-hidden="true"></div>
+                <div class="mag-content">
+                  <span class="mag-date">December 6, 2026</span>
+                  <h2 class="mag-title">How I audit code written by a model</h2>
+                  <p class="mag-excerpt">The exact checklist I run before approving AI-written code so it does not break production or open security holes.</p>
+                  <span class="mag-pill-cta"><span>Read article</span> →</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="solid-card bg-papaya mag-card--wide mag-editorial-note">
+              <div>
+                <h2>Why I write these notes.</h2>
+                <p>So you know how I think before emailing me. If you want someone who nods along to everything and improvises later, it is better for both of us to know early.</p>
+              </div>
+              <div class="mag-topic-cluster" aria-label="Blog topics">
+                <span class="tilted-chip tilted-chip--tilt-l">OWASP Top 10</span>
+                <span class="tilted-chip tilted-chip--dark tilted-chip--tilt-r">Code review</span>
+                <span class="tilted-chip tilted-chip--warm">CSP headers</span>
+                <span class="tilted-chip tilted-chip--tilt-l">SQL indexes</span>
+                <span class="tilted-chip tilted-chip--dark tilted-chip--tilt-r">MCP servers</span>
+                <span class="tilted-chip">Zero dependencies</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-backdrop" aria-hidden="true">
+        <img src="/assets/footer-mesh.jpg" alt="" class="footer-backdrop-img" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="footer-overlay-fade"></div>
+      </div>
+
+      <div class="container footer-content">
+        <a href="#inicio" class="footer-wordmark" aria-label="Back to top"><img class="footer-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+        <div class="footer-meta-row">
+          <p class="footer-copyright">© 2027 José Tovar</p>
+          <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
+          <nav class="footer-nav" aria-label="Contact links">
+            <a href="mailto:guajilodev@proton.me" class="footer-link">Email</a>
+            <a href="https://www.linkedin.com/in/jose-luis-tovar-fernandez/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Guajilodev" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer=""></script>
+
+
+</body></html>

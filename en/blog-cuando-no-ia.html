@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When not to use AI · Guajilodev</title>
+  <meta name="description" content="When not to use AI: the cases where a model adds risk or cost instead of solving the problem, and what to do instead.">
+  <link rel="canonical" href="https://guajilodev.pages.dev/en/blog-cuando-no-ia">
+  <link rel="alternate" hreflang="es" href="https://guajilodev.pages.dev/blog-cuando-no-ia">
+  <link rel="alternate" hreflang="en" href="https://guajilodev.pages.dev/en/blog-cuando-no-ia">
+  <link rel="alternate" hreflang="x-default" href="https://guajilodev.pages.dev/blog-cuando-no-ia">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Guajilodev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="When not to use AI · Guajilodev">
+  <meta property="og:description" content="When not to use AI: the cases where a model adds risk or cost instead of solving the problem, and what to do instead.">
+  <meta property="og:url" content="https://guajilodev.pages.dev/en/blog-cuando-no-ia">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/article-no-ai.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When not to use AI · Guajilodev">
+  <meta name="twitter:description" content="When not to use AI: the cases where a model adds risk or cost instead of solving the problem, and what to do instead.">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/article-no-ai.jpg">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-wrapper">
+    <section class="subpage-hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/assets/hero-bg.jpg" alt="" class="hero-backdrop-img" width="1024" height="682" fetchpriority="high" decoding="async">
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-bottom-fade"></div>
+      </div>
+
+      <header class="site-header is-wide">
+        <div class="container header-inner">
+          <a href="/en/" class="brand-wordmark" aria-label="Guajilodev home"><img class="brand-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" class="nav-list">
+              <li><a href="/en/casos" class="nav-link">Cases</a></li>
+              <li><a href="/en/ia" class="nav-link">AI</a></li>
+              <li><a href="/en/blog" class="nav-link is-current" aria-current="page">Blog</a></li>
+              <li><a href="/en/sobre-mi" class="nav-link">About</a></li>
+              <li><a href="/en/contacto" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="auth-actions" role="group" aria-label="Language">
+            <a class="auth-btn" href="/blog-cuando-no-ia" hreflang="es">ES</a>
+            <span class="vertical-divider" aria-hidden="true"></span>
+            <a class="auth-btn is-active" href="/en/blog-cuando-no-ia" hreflang="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-hero-inner">
+        <a href="/en/blog" class="back-to-blog">← Back to blog</a>
+        <h1 class="subpage-title">When not to use AI</h1>
+        <p class="article-hero-meta">December 6, 2026, by José Tovar</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="inner-section">
+        <div class="container">
+          <div class="article-layout">
+            <article class="solid-card bg-cornsilk article-sheet">
+              <figure class="article-cover">
+                <img src="/assets/article-no-ai.jpg" alt="Technical judgement on when not to use AI" width="1376" height="768" loading="eager">
+              </figure>
+
+              <div class="article-prose">
+                <p>Lately it feels like a project does not count unless someone bolts an AI chat onto it. In practice, I have watched companies spend real budget wiring language models onto problems that took twenty minutes to fix with a decent SQL query or a clear business rule.</p>
+
+                <h2>A prompt will not fix a slow database</h2>
+                <p>If a financial report takes four minutes to load, putting a conversational assistant on top to “summarize the numbers” fixes nothing. Usually the culprit is a multi-million-row table missing an index, a poorly written query, or data duplicated in three places. Adding the right index brings the screen down to two seconds and costs zero in API calls.</p>
+
+                <h2>Three clear signs you do not need AI yet</h2>
+                <ul>
+                  <li><strong>The workflow itself is undefined:</strong> if nobody inside the company agrees on how an invoice gets approved or how tickets are categorized, a model will only automate the confusion faster.</li>
+                  <li><strong>The task barely repeats:</strong> if something happens once a month and takes a person or a deterministic script ten minutes, maintaining an AI integration costs more than the time it saves.</li>
+                  <li><strong>You need 100% repeatable precision:</strong> accounting math, tax rules, and strict validations belong in deterministic code. Language models predict likely text; they do not guarantee exact arithmetic on their own.</li>
+                </ul>
+
+                <div class="solid-card bg-apricot article-callout">
+                  <p>If someone tells you a language model will magically fix disorganized data, ask them who is paying the monthly bill while the root problem sits untouched.</p>
+                </div>
+
+                <h2>When AI actually earns its keep</h2>
+                <p>AI shines when there is a repetitive volume of messy text: sorting incoming support tickets, pulling fields out of inconsistent emails or PDFs, and drafting responses a human reviews. There the saving is measurable: fewer hours on mechanical work, more on what needs judgement.</p>
+              </div>
+            </article>
+
+            <aside class="article-aside">
+              <div class="solid-card bg-papaya article-aside-card">
+                <h3>Written by José Tovar</h3>
+                <p>Full-stack developer since 2011. I write about what actually holds up in production and what is worth skipping before burning time and budget.</p>
+              </div>
+
+              <div class="solid-card bg-beige article-aside-card">
+                <h3>Other articles</h3>
+                <ul class="article-next-list">
+                  <li><a href="/en/blog-owasp">How I applied OWASP Top 10 on this site</a></li>
+                  <li><a href="/en/blog-auditar-ia">How I audit code written by a model</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-backdrop" aria-hidden="true">
+        <img src="/assets/footer-mesh.jpg" alt="" class="footer-backdrop-img" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="footer-overlay-fade"></div>
+      </div>
+
+      <div class="container footer-content">
+        <a href="#inicio" class="footer-wordmark" aria-label="Back to top"><img class="footer-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+        <div class="footer-meta-row">
+          <p class="footer-copyright">© 2027 José Tovar</p>
+          <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
+          <nav class="footer-nav" aria-label="Contact links">
+            <a href="mailto:guajilodev@proton.me" class="footer-link">Email</a>
+            <a href="https://www.linkedin.com/in/jose-luis-tovar-fernandez/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Guajilodev" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer=""></script>
+
+
+</body></html>

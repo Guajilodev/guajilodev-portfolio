@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I applied the OWASP Top 10 to this site · Guajilodev</title>
+  <meta name="description" content="How I applied the OWASP Top 10 to this site: which controls I put in, which I left out and how I verified them before shipping.">
+  <link rel="canonical" href="https://guajilodev.pages.dev/en/blog-owasp">
+  <link rel="alternate" hreflang="es" href="https://guajilodev.pages.dev/blog-owasp">
+  <link rel="alternate" hreflang="en" href="https://guajilodev.pages.dev/en/blog-owasp">
+  <link rel="alternate" hreflang="x-default" href="https://guajilodev.pages.dev/blog-owasp">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Guajilodev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="How I applied the OWASP Top 10 to this site · Guajilodev">
+  <meta property="og:description" content="How I applied the OWASP Top 10 to this site: which controls I put in, which I left out and how I verified them before shipping.">
+  <meta property="og:url" content="https://guajilodev.pages.dev/en/blog-owasp">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/article-owasp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I applied the OWASP Top 10 to this site · Guajilodev">
+  <meta name="twitter:description" content="How I applied the OWASP Top 10 to this site: which controls I put in, which I left out and how I verified them before shipping.">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/article-owasp.jpg">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-wrapper">
+    <section class="subpage-hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/assets/hero-bg.jpg" alt="" class="hero-backdrop-img" width="1024" height="682" fetchpriority="high" decoding="async">
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-bottom-fade"></div>
+      </div>
+
+      <header class="site-header is-wide">
+        <div class="container header-inner">
+          <a href="/en/" class="brand-wordmark" aria-label="Guajilodev home"><img class="brand-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" class="nav-list">
+              <li><a href="/en/casos" class="nav-link">Cases</a></li>
+              <li><a href="/en/ia" class="nav-link">AI</a></li>
+              <li><a href="/en/blog" class="nav-link is-current" aria-current="page">Blog</a></li>
+              <li><a href="/en/sobre-mi" class="nav-link">About</a></li>
+              <li><a href="/en/contacto" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="auth-actions" role="group" aria-label="Language">
+            <a class="auth-btn" href="/blog-owasp" hreflang="es">ES</a>
+            <span class="vertical-divider" aria-hidden="true"></span>
+            <a class="auth-btn is-active" href="/en/blog-owasp" hreflang="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-hero-inner">
+        <a href="/en/blog" class="back-to-blog">← Back to blog</a>
+        <h1 class="subpage-title">How I applied OWASP Top 10 on this site</h1>
+        <p class="article-hero-meta">December 6, 2026, by José Tovar</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="inner-section">
+        <div class="container">
+          <div class="article-layout">
+            <article class="solid-card bg-cornsilk article-sheet">
+              <figure class="article-cover">
+                <img src="/assets/article-owasp.jpg" alt="OWASP Top 10 security applied to static sites" width="1376" height="768" loading="eager">
+              </figure>
+
+              <div class="article-prose">
+                <p>When people hear “static website,” they usually assume there is nothing to protect because there is no database or login. That is a half-truth, and half-truths tend to cause avoidable messes. Even a site serving plain HTML, CSS, and JavaScript still executes inside your visitor’s browser.</p>
+
+                <h2>What you can protect (and why visitors benefit)</h2>
+                <p>Applying OWASP Top 10 principles on a small site is not about showing off security acronyms. It is about making sure visitors see what you published instead of an injected third-party script.</p>
+
+                <ul>
+                  <li><strong>Content Security Policy (CSP):</strong> defines which origins are allowed to load scripts, styles, and images. If someone tries to inject an unauthorized script, the browser blocks it before execution.</li>
+                  <li><strong>Zero unnecessary dependencies:</strong> every external package you pull in is someone else’s code running on your site. Plain HTML, CSS, and JavaScript keep the attack surface tiny and make pages load fast without relying on outside servers.</li>
+                  <li><strong>Sensible HTTP headers:</strong> setting X-Content-Type-Options, Referrer-Policy, and rel="noopener noreferrer" on external links prevents accidental context leaks and tab hijacking.</li>
+                  <li><strong>No cookies or hidden trackers:</strong> if you do not collect unnecessary personal data, you cannot leak it. Less stored data means less risk for users and fewer legal headaches for a business.</li>
+                </ul>
+
+                <h2>What a static site cannot protect on its own</h2>
+                <p>Honesty matters here: clean HTML and strict headers will not protect a visitor’s infected laptop, will not replace securing your hosting account, and will not save you if you accidentally commit private keys into a public repository.</p>
+
+                <div class="solid-card bg-gold article-callout">
+                  <p>Basic security does not require expensive tooling. It starts by not shipping junk, trimming dependencies, and configuring the server that delivers your files properly.</p>
+                </div>
+
+                <h2>Why this matters to a business</h2>
+                <p>A company site with broken or hijacked scripts destroys trust in seconds. Keeping the setup lean ensures the site stays online, loads quickly on any connection, and does not force weekly dependency fire drills.</p>
+              </div>
+            </article>
+
+            <aside class="article-aside">
+              <div class="solid-card bg-papaya article-aside-card">
+                <h3>Written by José Tovar</h3>
+                <p>Full-stack developer since 2011. I write about what actually holds up in production and what is worth skipping before burning time and budget.</p>
+              </div>
+
+              <div class="solid-card bg-beige article-aside-card">
+                <h3>Other articles</h3>
+                <ul class="article-next-list">
+                  <li><a href="/en/blog-cuando-no-ia">When not to use AI</a></li>
+                  <li><a href="/en/blog-auditar-ia">How I audit code written by a model</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-backdrop" aria-hidden="true">
+        <img src="/assets/footer-mesh.jpg" alt="" class="footer-backdrop-img" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="footer-overlay-fade"></div>
+      </div>
+
+      <div class="container footer-content">
+        <a href="#inicio" class="footer-wordmark" aria-label="Back to top"><img class="footer-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+        <div class="footer-meta-row">
+          <p class="footer-copyright">© 2027 José Tovar</p>
+          <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
+          <nav class="footer-nav" aria-label="Contact links">
+            <a href="mailto:guajilodev@proton.me" class="footer-link">Email</a>
+            <a href="https://www.linkedin.com/in/jose-luis-tovar-fernandez/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Guajilodev" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer=""></script>
+
+
+</body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applied AI and code review · José Tovar</title>
+  <meta name="description" content="Applied AI and code review: API integration, least-privilege agents and human validation before touching real data.">
+  <link rel="canonical" href="https://guajilodev.pages.dev/en/ia">
+  <link rel="alternate" hreflang="es" href="https://guajilodev.pages.dev/ia">
+  <link rel="alternate" hreflang="en" href="https://guajilodev.pages.dev/en/ia">
+  <link rel="alternate" hreflang="x-default" href="https://guajilodev.pages.dev/ia">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guajilodev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Applied AI and code review · José Tovar">
+  <meta property="og:description" content="Applied AI and code review: API integration, least-privilege agents and human validation before touching real data.">
+  <meta property="og:url" content="https://guajilodev.pages.dev/en/ia">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/hero-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Applied AI and code review · José Tovar">
+  <meta name="twitter:description" content="Applied AI and code review: API integration, least-privilege agents and human validation before touching real data.">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/hero-bg.jpg">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-wrapper">
+    <section class="subpage-hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/assets/hero-bg.jpg" alt="" class="hero-backdrop-img" width="1024" height="682" fetchpriority="high" decoding="async">
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-bottom-fade"></div>
+      </div>
+
+      <header class="site-header is-wide">
+        <div class="container header-inner">
+          <a href="/en/" class="brand-wordmark" aria-label="Guajilodev home"><img class="brand-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button type="button" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span>Menu</span>
+            </button>
+            <ul id="site-menu" class="nav-list">
+              <li><a href="/en/casos" class="nav-link">Cases</a></li>
+              <li><a href="/en/ia" class="nav-link is-current" aria-current="page">AI</a></li>
+              <li><a href="/en/blog" class="nav-link">Blog</a></li>
+              <li><a href="/en/sobre-mi" class="nav-link">About</a></li>
+              <li><a href="/en/contacto" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="auth-actions" role="group" aria-label="Language">
+            <a class="auth-btn" href="/ia" hreflang="es">ES</a>
+            <span class="vertical-divider" aria-hidden="true"></span>
+            <a class="auth-btn is-active" href="/en/ia" hreflang="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container subpage-hero-inner">
+        <h1 class="subpage-title">AI in production, with code review.</h1>
+        <p class="subpage-lead">I use models, agents, and MCP servers in real systems when they genuinely save work. If plain code or fixing a database table is the better answer, I tell you before you waste money on tokens.</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <section class="inner-section">
+        <div class="container">
+          <div class="ia-split-stage">
+            <div class="ia-split-col">
+              <article class="solid-card bg-cornsilk ia-split-item">
+                <h2>Models inside everyday tools</h2>
+                <p>I wire API models into internal tools teams already open daily to classify messy text, extract fields from documents, and draft responses a human can quickly approve.</p>
+                <span class="ia-split-rule">If a task happens once a month, skip the model: a plain script costs less and breaks less.</span>
+              </article>
+
+              <article class="solid-card bg-dry-sage ia-split-item">
+                <h2>Agents with a narrow scope</h2>
+                <p>An agent only gets the minimum tools required for its job, full logging of every action, and human confirmation before changing live records or sending anything outside.</p>
+                <span class="ia-split-rule">An agent with open permissions touches things nobody asked for. Every tool it uses has a defined scope.</span>
+              </article>
+            </div>
+
+            <article class="ia-center-card">
+              <img src="/assets/revision-codigo.jpg" alt="Illustration of reviewing AI-generated code" class="ia-center-img" width="900" height="900" loading="lazy">
+              <div class="ia-center-body">
+                <h2>Auditing generated code</h2>
+                <p>A model writes fifty lines in two seconds, then disappears when production breaks at three in the morning. I review inputs, contracts, error handling, dependencies, secrets, and tests before shipping.</p>
+              </div>
+            </article>
+
+            <div class="ia-split-col">
+              <article class="solid-card bg-papaya ia-split-item">
+                <h2>MCP Servers</h2>
+                <p>I connect models to internal data and tools via MCP using dedicated credentials and read-only permissions whenever writing is unnecessary.</p>
+                <span class="ia-split-rule">What an agent cannot read, it cannot accidentally leak.</span>
+              </article>
+
+              <article class="solid-card bg-beige ia-split-item">
+                <h2>Knowing when to say no to AI</h2>
+                <p>No prompt fixes a missing PostgreSQL index, a broken schema, or a workflow nobody inside the company can explain.</p>
+                <span class="ia-split-rule">When the right fix is regular software engineering instead of AI, I say so plainly.</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="ia-bottom-bento">
+            <article class="solid-card bg-jasmine ia-bento-wide">
+              <h2>Data that never leaves your environment</h2>
+              <p>Credentials, keys, and secrets never go to external providers, nor do customer personal records without explicit agreement or contractually confidential code. Before connecting any API, I check what leaves and what the vendor retains.</p>
+            </article>
+
+            <article class="solid-card bg-dust ia-bento-wide">
+              <h2>Fast is not the same as right.</h2>
+              <p>I have not published a full applied-AI case study yet because I refuse to invent one just to fill a page. Once a real engagement can be shared without breaking confidentiality, it will live here.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="inner-section">
+        <div class="container">
+          <div class="section-bar">
+            <h2 class="section-bar-title">Code review example.</h2>
+            <p class="section-bar-note">“The model wrote it in three seconds and it ran on my laptop.” Here is why that is not enough for production.</p>
+          </div>
+
+          <div class="code-review-grid">
+            <article class="code-window bg-papaya">
+              <header class="code-window-bar">
+                <h3 class="code-window-title">What the model suggested</h3>
+                <span class="code-window-status code-window-status--warn">Unsafe</span>
+              </header>
+              <div class="code-window-body">
+                <pre><code>def buscar_ventas(request):
+    cliente = request.args["cliente"]
+    sql = f"SELECT * FROM ventas WHERE cliente = '{cliente}'"
+    return db.execute(sql).fetchall()</code></pre>
+              </div>
+              <p class="code-window-foot">Allows SQL injection by interpolating raw input directly into the query, pulls every column with SELECT *, sets no row limit, and crashes if the parameter is missing.</p>
+            </article>
+
+            <article class="code-window bg-beige">
+              <header class="code-window-bar">
+                <h3 class="code-window-title">After review</h3>
+                <span class="code-window-status code-window-status--ok">Fixed</span>
+              </header>
+              <div class="code-window-body">
+                <pre><code>def buscar_ventas(request):
+    cliente = (request.args.get("cliente") or "").strip()
+    if not cliente:
+        return {"error": "cliente requerido"}, 400
+    sql = (
+        "SELECT id, fecha, total FROM ventas "
+        "WHERE cliente = %s LIMIT 100"
+    )
+    return db.execute(sql, (cliente,)).fetchall()</code></pre>
+              </div>
+              <p class="code-window-foot">Uses a parameterized query to block injection, validates input with a 400 response, selects only needed columns, and caps output at 100 rows. Even then, it still needs tests before merging.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-backdrop" aria-hidden="true">
+        <img src="/assets/footer-mesh.jpg" alt="" class="footer-backdrop-img" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="footer-overlay-fade"></div>
+      </div>
+
+      <div class="container footer-content">
+        <a href="#inicio" class="footer-wordmark" aria-label="Back to top"><img class="footer-logo" src="/assets/logo.png" alt="" width="180" height="48"></a>
+        <div class="footer-meta-row">
+          <p class="footer-copyright">© 2027 José Tovar</p>
+          <span class="vertical-divider vertical-divider--footer" aria-hidden="true"></span>
+          <nav class="footer-nav" aria-label="Contact links">
+            <a href="mailto:guajilodev@proton.me" class="footer-link">Email</a>
+            <a href="https://www.linkedin.com/in/jose-luis-tovar-fernandez/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Guajilodev" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/script.js" defer=""></script>
+
+
+</body></html>
