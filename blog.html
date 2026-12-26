@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog · José Tovar (Guajilodev)</title>
   <meta name="description" content="Artículos de José Tovar sobre desarrollo, IA aplicada, auditoría de código generado por modelos y seguridad web. Casos reales, sin humo.">
-  <link rel="canonical" href="https://guajilodev.com/blog">
+  <link rel="canonical" href="https://guajilodev.pages.dev/blog">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Guajilodev">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Blog · José Tovar (Guajilodev)">
   <meta property="og:description" content="Artículos de José Tovar sobre desarrollo, IA aplicada, auditoría de código generado por modelos y seguridad web. Casos reales, sin humo.">
-  <meta property="og:url" content="https://guajilodev.com/blog">
-  <meta property="og:image" content="https://guajilodev.com/assets/article-audit.jpg">
+  <meta property="og:url" content="https://guajilodev.pages.dev/blog">
+  <meta property="og:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blog · José Tovar (Guajilodev)">
   <meta name="twitter:description" content="Artículos de José Tovar sobre desarrollo, IA aplicada, auditoría de código generado por modelos y seguridad web. Casos reales, sin humo.">
-  <meta name="twitter:image" content="https://guajilodev.com/assets/article-audit.jpg">
+  <meta name="twitter:image" content="https://guajilodev.pages.dev/assets/article-audit.jpg">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-a79fdb52d4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/karla-3b1eb09a53-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="pages.css">
 </head>
 <body class="page-inner">
+  <a class="skip-link" href="#main" data-i18n="a11ySkip">Saltar al contenido</a>
   <div class="page-wrapper">
     <section class="subpage-hero" id="inicio">
       <div class="hero-backdrop" aria-hidden="true">
@@ -68,14 +69,13 @@
       </div>
     </section>
 
-    <main>
+    <main id="main">
       <section class="inner-section">
         <div class="container">
           <div class="magazine-bento">
-            <!-- Card 1 -> Local page blog-owasp.html -->
             <article class="mag-card mag-card--wide">
               <a href="blog-owasp.html" class="mag-card-link">
-                <img src="assets/article-owasp.jpg" alt="Seguridad OWASP Top 10" class="mag-bg" width="1376" height="768" loading="lazy">
+                <img src="assets/article-owasp.jpg" alt="Seguridad OWASP Top 10" data-i18n-alt="altOwaspShort" class="mag-bg" width="1376" height="768" loading="lazy">
                 <div class="mag-scrim" aria-hidden="true"></div>
                 <div class="mag-content">
                   <span class="mag-date" data-i18n="blogDate">6 de diciembre de 2026</span>
@@ -86,10 +86,9 @@
               </a>
             </article>
 
-            <!-- Card 2 -> Local page blog-cuando-no-ia.html -->
             <article class="mag-card">
               <a href="blog-cuando-no-ia.html" class="mag-card-link">
-                <img src="assets/article-no-ai.jpg" alt="Índices SQL y criterio para no usar IA" class="mag-bg" width="1376" height="768" loading="lazy">
+                <img src="assets/article-no-ai.jpg" alt="Índices SQL y criterio para no usar IA" data-i18n-alt="altSqlNoAi" class="mag-bg" width="1376" height="768" loading="lazy">
                 <div class="mag-scrim" aria-hidden="true"></div>
                 <div class="mag-content">
                   <span class="mag-date" data-i18n="blogDate">6 de diciembre de 2026</span>
@@ -100,10 +99,9 @@
               </a>
             </article>
 
-            <!-- Card 3 -> Local page blog-auditar-ia.html -->
             <article class="mag-card">
               <a href="blog-auditar-ia.html" class="mag-card-link">
-                <img src="assets/article-audit.jpg" alt="Auditoría de código generado por modelos" class="mag-bg" width="1376" height="768" loading="lazy">
+                <img src="assets/article-audit.jpg" alt="Auditoría de código generado por modelos" data-i18n-alt="altAuditShort" class="mag-bg" width="1376" height="768" loading="lazy">
                 <div class="mag-scrim" aria-hidden="true"></div>
                 <div class="mag-content">
                   <span class="mag-date" data-i18n="blogDate">6 de diciembre de 2026</span>
@@ -114,7 +112,6 @@
               </a>
             </article>
 
-            <!-- Card 4: Solid Papaya Whip (Honest José voice, no marketing terms) -->
             <article class="solid-card bg-papaya mag-card--wide mag-editorial-note">
               <div>
                 <h2 data-i18n="blogManifestoTitle">Por qué escribo estas notas.</h2>

@@ -298,7 +298,7 @@
   transform: translateX(3px);
 }
 
-/* Qué ataco — Clean Warm Solid Cards (no redundant micro footer tags) */
+/* Qué ataco */
 .warm-matrix-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -691,7 +691,6 @@
   transform: translateX(3px);
 }
 
-/* 4th Card: Solid Warm Papaya Whip, NO dot pattern */
 .mag-editorial-note {
   padding: 36px 38px;
   display: grid;

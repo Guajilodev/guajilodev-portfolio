@@ -1,22 +1,32 @@
 # guajilodev
 
-Portafolio y blog de José Tovar, en español (`/`) y en inglés (`/en/`). HTML, CSS y JavaScript escritos a mano, sin build ni dependencias.
+Portfolio and blog for José Tovar: https://guajilodev.pages.dev
 
-Ver en local: `python3 -m http.server 8000` en la raíz y abrir `http://localhost:8000`. Las rutas son absolutas, así que `file://` no sirve.
+Static HTML, CSS and JavaScript. No build step, no bundler, no dependencies.
+Fonts are self-hosted, so the site makes no third-party requests.
 
-Despliegue: Cloudflare Pages conectado a este repositorio. En la configuración del proyecto van tres datos: sin comando de build, directorio de salida `/` y nombre del proyecto `guajilodev`, para que el subdominio coincida con el dominio escrito en `canonical`, `hreflang` y `sitemap.xml`. No hay `netlify.toml` ni ningún paso de compilación.
+## Pages
 
-Cabeceras y CSP: `_headers`. Redirecciones: `_redirects`. La CSP de `<meta>` en cada página es solo respaldo.
+- `index.html`, `casos.html`, `ia.html`, `sobre-mi.html`, `contacto.html`
+- `blog.html` and the three article pages (`blog-owasp.html`, `blog-cuando-no-ia.html`, `blog-auditar-ia.html`)
+- `404.html`
 
-Al publicar un artículo: copiar `blog/_template.html`, crear su pareja en `en/blog/` y actualizar `sitemap.xml`, `feed.xml` y `en/feed.xml`.
+One route per page. The ES/EN switch is a client-side dictionary in `script.js`
+(text, `alt`, page title and description), stored in `localStorage`.
 
-## Antes de publicar, revisar
+## Assets and config
 
-- El dominio del sitio es `https://guajilodev.pages.dev`. Si el nombre del proyecto en Cloudflare Pages es otro, hay que reemplazarlo en `canonical`, `hreflang`, `og:url`, `sitemap.xml`, `robots.txt`, `feed.xml`, `en/feed.xml`, `.well-known/security.txt` y este README.
-- Los artículos del blog están en preparación: tienen la introducción y el aviso visible, pero les falta el cuerpo. Cuando se escriban, actualizar `dateModified` y la fecha del feed.
-- Las figuras están reservadas con su `data-alt`; cuando exista el archivo, agregar el `<img>` con `width`, `height` y `alt`.
-- Los casos no publican métrica todavía: cuando exista, se agrega el bloque «Qué cambió» con el número.
+- `assets/` images and self-hosted fonts; `fonts.css`, `styles.css`, `pages.css`, `script.js`
+- `_headers` security headers and CSP, `_redirects` 301s from the previous URL scheme
+- `robots.txt`, `sitemap.xml`
+- `tools/make-og.py` generates the social preview images
 
-## Tarjetas sociales
+## Local preview
 
-`python3 tools/make-og.py` regenera las 30 imágenes de `assets/img/og/` a partir del `og:title` de cada página, con la tipografía del sitio. Necesita `fonttools`, `brotli` y `Pillow`. No se ejecuta en el despliegue: es una herramienta local.
+```sh
+python3 -m http.server 8000
+```
+
+## Deploy
+
+Cloudflare Pages: framework preset None, build command empty, output directory `/`.
