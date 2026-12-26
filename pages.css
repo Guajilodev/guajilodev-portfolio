@@ -1847,8 +1847,6 @@
   display: block;
   width: 100%;
   height: auto;
-  background: var(--c-cornsilk);
-  padding: 28px 28px 0;
 }
 .ia-center-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; }
 .ia-center-body h2 { font-size: 21px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; color: #ffffff; }
