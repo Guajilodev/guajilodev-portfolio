@@ -43,7 +43,7 @@ body {
   min-width: 0;
   background-color: var(--bg-deep);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
 }
 
@@ -76,7 +76,7 @@ img {
   position: relative;
   width: 100%;
   background-color: var(--bg-deep);
-  overflow: hidden;
+  overflow: clip;
 }
 
 .container {
@@ -1136,3 +1136,7 @@ dialog.site-dialog::backdrop {
     pointer-events: none;
   }
 }
+
+/* footer wordmark carries the same icon as the header */
+.footer-wordmark { display: inline-flex; align-items: center; gap: 0.45rem; }
+.footer-icon { width: 24px; height: 24px; display: block; flex: none; }
