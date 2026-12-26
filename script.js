@@ -227,6 +227,10 @@
         'Azure, AWS, Kubernetes y Terraform. No soy especialista exclusivo en nube, pero administro servidores Linux, contenedores y secretos sin dejar puertas abiertas.',
 
       /* Contacto */
+      nf404Title: '404. Esta página no existe.',
+      nf404Lead:
+        'O nunca existió, o cambió de dirección. Desde aquí puedes volver al inicio.',
+      nf404Back: 'Volver al inicio',
       contactTitle: '¿Algo se rompió o necesitas ordenarlo?',
       contactLead: 'Escríbeme directo. Del otro lado respondo yo, no un bot ni un formulario eterno.',
       contactStudioHeading: 'Cuéntame qué pasa con tu sistema.',
@@ -591,6 +595,10 @@
         'Azure, AWS, Kubernetes, and Terraform. I am not a full-time cloud architect, but I manage Linux servers, containers, and secrets without leaving doors wide open.',
 
       /* Contacto */
+      nf404Title: '404. This page does not exist.',
+      nf404Lead:
+        'Either it never existed, or it moved. From here you can go back to the start.',
+      nf404Back: 'Back to the start',
       contactTitle: 'Did something break or need order?',
       contactLead: 'Email me directly. You get me on the other side, not a bot or a ten-page intake form.',
       contactStudioHeading: 'Tell me what is going on with your system.',
