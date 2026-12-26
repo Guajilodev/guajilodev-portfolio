@@ -122,7 +122,6 @@ img {
 
 .brand-wordmark { display: inline-flex; align-items: center; gap: 0.5rem; }
 
-.brand-icon { width: 30px; height: 30px; display: block; flex: none; }
 
 .brand-wordmark:hover {
   opacity: 0.86;
@@ -1141,4 +1140,9 @@ dialog.site-dialog::backdrop {
 
 /* footer wordmark carries the same icon as the header */
 .footer-wordmark { display: inline-flex; align-items: center; gap: 0.45rem; }
-.footer-icon { width: 24px; height: 24px; display: block; flex: none; }
+
+/* the logo is the artwork itself: no wordmark text next to it */
+.brand-wordmark { display: inline-flex; align-items: center; }
+.brand-logo { width: 44px; height: 44px; display: block; flex: none; }
+.footer-wordmark { display: inline-flex; align-items: center; justify-content: center; }
+.footer-logo { width: 34px; height: 34px; display: block; flex: none; }
